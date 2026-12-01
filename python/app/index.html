@@ -1,0 +1,2831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java 程序员极速通关：Python + AI 大模型面试实战教程</title>
+<meta name="description" content="6 小时速成 · 大量可运行示例 · 8 章 + 40 道面试题">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/atom-one-light.min.css">
+<style>
+:root {
+  --bg: #FAF7F2;
+  --surface: #FFFFFF;
+  --ink: #3E3325;
+  --ink-soft: #6B5D4A;
+  --accent: #C2713A;
+  --accent-soft: #F3E4D7;
+  --teal: #9BC1BC;
+  --teal-soft: #EAF2F0;
+  --line: #E8DFD2;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+/* 顶部阅读进度条 */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 4px; width: 0;
+  background: var(--accent); z-index: 1000; border-radius: 0 2px 2px 0;
+}
+/* Hero */
+.hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 64px 24px 52px;
+  text-align: center;
+}
+.hero h1 {
+  margin: 0 auto 18px;
+  max-width: 900px;
+  font-size: clamp(26px, 4.5vw, 42px);
+  line-height: 1.35;
+  letter-spacing: 0.5px;
+}
+.hero h1 .hl { color: var(--accent); }
+.hero .subtitle {
+  color: var(--ink-soft); font-size: clamp(14px, 2vw, 17px); margin: 0 0 22px;
+}
+.hero .tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.hero .tag {
+  background: var(--accent-soft); color: var(--accent);
+  border: 1px solid #E5C9AE;
+  padding: 4px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+}
+.hero .tag.teal { background: var(--teal-soft); color: #4E7B74; border-color: var(--teal); }
+/* 布局 */
+.layout {
+  max-width: 1240px; margin: 0 auto; padding: 36px 24px 96px;
+  display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px;
+}
+/* 侧边导航 */
+.sidenav { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 104px); overflow-y: auto; }
+.sidenav-title { font-size: 13px; font-weight: 700; color: var(--ink-soft); letter-spacing: 2px; margin: 0 0 10px 12px; }
+.sidenav a {
+  display: block; padding: 8px 12px; margin: 2px 0;
+  color: var(--ink-soft); text-decoration: none; font-size: 14px;
+  border-left: 3px solid transparent; border-radius: 0 8px 8px 0;
+  transition: background .15s, color .15s;
+}
+.sidenav a:hover { background: var(--surface); color: var(--ink); }
+.sidenav a.active {
+  border-left-color: var(--accent); background: var(--accent-soft);
+  color: var(--accent); font-weight: 600;
+}
+/* 正文 */
+.content {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(24px, 5vw, 56px);
+  box-shadow: 0 1px 4px rgba(62, 51, 37, 0.05);
+}
+.content h1 {
+  font-size: 28px; margin: 56px 0 20px; padding-bottom: 12px;
+  border-bottom: 2px solid var(--line);
+}
+.content h1:first-child { margin-top: 0; }
+.content h2 { font-size: 22px; margin: 44px 0 14px; color: var(--ink); }
+.content h2::before { content: ""; display: inline-block; width: 8px; height: 20px; background: var(--accent); border-radius: 3px; margin-right: 10px; vertical-align: -3px; }
+.content h3 { font-size: 18px; margin: 32px 0 12px; color: #4A3E2C; }
+.content p { margin: 14px 0; }
+.content a { color: var(--accent); }
+.content img {
+  display: block; margin: 24px auto; max-width: 100%; height: auto;
+  border-radius: var(--radius); box-shadow: 0 4px 16px rgba(62, 51, 37, 0.10);
+  border: 1px solid var(--line);
+}
+.content hr { border: none; border-top: 1px dashed var(--line); margin: 40px 0; }
+.content blockquote {
+  margin: 18px 0; padding: 10px 18px;
+  border-left: 4px solid var(--teal); background: var(--teal-soft);
+  border-radius: 0 8px 8px 0; color: #44635E;
+}
+.content blockquote p { margin: 6px 0; }
+.content table {
+  width: 100%; border-collapse: collapse; margin: 20px 0;
+  font-size: 14.5px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+}
+.content th, .content td { border: 1px solid var(--line); padding: 9px 14px; text-align: left; }
+.content th { background: var(--accent-soft); color: #6B4423; font-weight: 700; }
+.content tbody tr:nth-child(even) { background: #FBF6EE; }
+.content code {
+  font-family: "SF Mono", "JetBrains Mono", Consolas, "Courier New", monospace;
+  background: #F4EDE3; color: #8A4B1F; padding: 2px 6px; border-radius: 5px; font-size: 0.9em;
+}
+/* 代码块 + 复制按钮（pre 直接给样式，保证 JS/CDN 失效时仍美观可读） */
+.code-block { position: relative; }
+.content pre {
+  margin: 20px 0; padding: 18px 20px; overflow-x: auto;
+  border-radius: 10px; border: 1px solid var(--line);
+  background: #FBF8F2;
+}
+.code-block pre { margin: 0; }
+.content pre code {
+  background: none; padding: 0; color: #4A3E2C;
+  font-size: 13.5px; line-height: 1.7; border-radius: 0;
+}
+.copy-btn {
+  position: absolute; top: 8px; right: 8px;
+  border: 1px solid var(--line); background: rgba(255,255,255,.92); color: var(--ink-soft);
+  font-size: 12px; padding: 4px 10px; border-radius: 6px; cursor: pointer;
+  opacity: 0; transition: opacity .15s;
+  font-family: inherit;
+}
+.code-block:hover .copy-btn { opacity: 1; }
+.copy-btn:focus, .copy-btn.copied { opacity: 1; }
+.copy-btn.copied { color: #4E7B74; border-color: var(--teal); background: var(--teal-soft); }
+/* Callout 卡片 */
+.callout { border-radius: 10px; padding: 14px 18px; margin: 20px 0; border: 1px solid; }
+.callout-head { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.callout-icon { font-size: 17px; }
+.callout-body p { margin: 8px 0; }
+.callout-tip { background: var(--teal-soft); border-color: var(--teal); }
+.callout-tip .callout-head { color: #3E6B63; }
+.callout-warning { background: #FBF1DC; border-color: #E3B25E; }
+.callout-warning .callout-head { color: #96690F; }
+.callout-java { background: #F8ECE2; border-color: #D9A273; }
+.callout-java .callout-head { color: #A05A24; }
+.callout-interview { background: #F7E9E6; border-color: #C08A7E; }
+.callout-interview .callout-head { color: #96493A; }
+/* 返回顶部 */
+#to-top {
+  position: fixed; right: 24px; bottom: 24px; z-index: 900;
+  width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface); color: var(--accent);
+  font-size: 20px; cursor: pointer; box-shadow: 0 4px 14px rgba(62,51,37,.14);
+  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+  transform: translateY(8px);
+}
+#to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+/* 移动端汉堡菜单 */
+.menu-toggle {
+  display: none; position: fixed; top: 12px; right: 14px; z-index: 1100;
+  width: 44px; height: 40px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font-size: 19px; cursor: pointer; box-shadow: 0 2px 8px rgba(62,51,37,.12);
+}
+.mobile-nav {
+  display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 1050;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+  padding: 56px 20px 16px; max-height: 70vh; overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(62,51,37,.15);
+}
+.mobile-nav.open { display: block; }
+.mobile-nav a {
+  display: block; padding: 10px 8px; color: var(--ink); text-decoration: none;
+  font-size: 15px; border-bottom: 1px solid #F1EAE0;
+}
+.mobile-nav a.active { color: var(--accent); font-weight: 700; }
+@media (max-width: 991px) {
+  .layout { grid-template-columns: 1fr; gap: 0; padding-top: 20px; }
+  .sidenav { display: none; }
+  .menu-toggle { display: block; }
+  .hero { padding: 72px 20px 40px; }
+}
+@media (max-width: 480px) {
+  body { font-size: 15px; }
+  .content { padding: 20px 16px; }
+}
+@media print {
+  .sidenav, .menu-toggle, .mobile-nav, #progress-bar, #to-top, .copy-btn { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .content { border: none; box-shadow: none; padding: 0; }
+  .hero { padding: 24px 0; border-bottom: none; }
+  body { background: #fff; }
+  .content pre { white-space: pre-wrap; word-break: break-word; }
+}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<button class="menu-toggle" id="menu-toggle" aria-label="打开目录">☰</button>
+<nav class="mobile-nav" id="mobile-nav" aria-label="章节目录">
+  <a href="#chapter-1">第1章 Java 程序员的 Python 速通</a>
+  <a href="#chapter-2">第2章 Python 工程化基础</a>
+  <a href="#chapter-3">第3章 FastAPI Web 项目实战（AI 岗位主流框架）</a>
+  <a href="#chapter-4">第4章 大模型 API 对接实战</a>
+  <a href="#chapter-5">第5章 Prompt 工程与面试高频考点</a>
+  <a href="#chapter-6">第6章 RAG 检索增强实战</a>
+  <a href="#chapter-7">第7章 LangChain 与 Agent 入门</a>
+  <a href="#chapter-8">第8章 面试通关题库</a>
+</nav>
+
+<header class="hero">
+  <h1>Java 程序员极速通关：<span class="hl">Python + AI 大模型</span>面试实战教程</h1>
+  <p class="subtitle">6 小时速成 · 大量可运行示例 · 8 章 + 40 道面试题</p>
+  <div class="tags">
+    <span class="tag">⏱ 预估阅读约 93 分钟</span>
+    <span class="tag teal">8 章完整教程</span>
+    <span class="tag teal">40 道高频面试题</span>
+    <span class="tag">☕ Java 视角对照讲解</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidenav" id="sidenav" aria-label="章节目录">
+    <p class="sidenav-title">目录</p>
+    <a href="#chapter-1">第1章 Java 程序员的 Python 速通</a>
+    <a href="#chapter-2">第2章 Python 工程化基础</a>
+    <a href="#chapter-3">第3章 FastAPI Web 项目实战（AI 岗位主流框架）</a>
+    <a href="#chapter-4">第4章 大模型 API 对接实战</a>
+    <a href="#chapter-5">第5章 Prompt 工程与面试高频考点</a>
+    <a href="#chapter-6">第6章 RAG 检索增强实战</a>
+    <a href="#chapter-7">第7章 LangChain 与 Agent 入门</a>
+    <a href="#chapter-8">第8章 面试通关题库</a>
+  </aside>
+  <main class="content" id="content">
+<h1 class="chapter-h1" id="chapter-1">第1章 Java 程序员的 Python 速通</h1>
+<p><img alt="Java与Python对比" src="assets/java-vs-python.png" /></p>
+<blockquote>
+<p>本章目标：用一天时间，把你脑子里的 Java 知识体系"平移"成 Python。所有示例基于 Python 3.10+，可直接复制运行。</p>
+</blockquote>
+<h2 id="1-1-为什么是-python">1.1 为什么是 Python</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Java</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>类型系统</td>
+<td>静态类型，编译期检查</td>
+<td>动态类型，运行期确定</td>
+</tr>
+<tr>
+<td>执行方式</td>
+<td>编译为字节码，JVM 执行</td>
+<td>解释器逐行执行（也先编译成字节码，但无需手动编译）</td>
+</tr>
+<tr>
+<td>代码量</td>
+<td>啰嗦（getter/setter/分号/大括号）</td>
+<td>极简，同等功能代码量约为 Java 的 1/3~1/5</td>
+</tr>
+<tr>
+<td>生态强项</td>
+<td>企业级后端、高并发</td>
+<td>AI/大模型、数据科学、脚本自动化</td>
+</tr>
+</tbody>
+</table>
+<p>Java 写 "Hello World" 要 5 行，Python 只要 1 行：</p>
+<pre><code class="language-python">print(&quot;Hello, World!&quot;)  # 输出: Hello, World!
+</code></pre>
+<div class="callout callout-java" role="note"><div class="callout-head"><span class="callout-icon">☕</span><span class="callout-label">Java 对照</span></div><div class="callout-body"><p>Python 也是"先编译后执行"——解释器会把 <code>.py</code> 编译成字节码（<code>.pyc</code>）再交给虚拟机执行，只是这一步对开发者透明。面试别说"Python 不编译"。</p></div></div>
+<h2 id="1-2-安装与运行">1.2 安装与运行</h2>
+<p>对照 Java 的 <code>javac Hello.java &amp;&amp; java Hello</code>，Python 只有一步：</p>
+<pre><code class="language-bash">python --version          # 查看版本，建议 3.10+
+python hello.py           # 运行脚本（相当于 javac + java 合一）
+python                    # 进入交互式 REPL
+</code></pre>
+<p>REPL（Read-Eval-Print Loop）是 Java 没有的体验，打开就能当计算器、试验语法：</p>
+<pre><code class="language-text">&gt;&gt;&gt; 1 + 2
+3
+&gt;&gt;&gt; name = &quot;Alice&quot;
+&gt;&gt;&gt; name.upper()
+'ALICE'
+&gt;&gt;&gt; exit()   # 退出
+</code></pre>
+<div class="callout callout-tip" role="note"><div class="callout-head"><span class="callout-icon">💡</span><span class="callout-label">提示</span></div><div class="callout-body"><p>面试/学习期间多开 REPL 试语法，比写 Java 类验证快 10 倍。<code>python -i script.py</code> 可在脚本跑完后进入 REPL 检查变量。</p></div></div>
+<h2 id="1-3-变量与基本类型">1.3 变量与基本类型</h2>
+<p><strong>变量不需要声明类型</strong>，赋值即创建，类型还可以变（动态类型）：</p>
+<pre><code class="language-python">x = 10            # int，任意精度不会溢出（大范围计算相当于 Java 的 BigInteger）
+x = &quot;hello&quot;       # 合法！同一个变量名可以重新绑定到 str
+pi = 3.14         # float（双精度）
+ok = True         # bool，注意首字母大写 True/False
+nothing = None    # 相当于 Java 的 null
+
+print(type(x))    # &lt;class 'str'&gt;，type() 相当于 instanceof 的&quot;查看版&quot;
+</code></pre>
+<p>f-string 是字符串格式化的首选（对照 <code>String.format</code>）：</p>
+<pre><code class="language-python">name, age = &quot;小明&quot;, 25
+# Java: String.format(&quot;我叫%s，今年%d岁&quot;, name, age)
+print(f&quot;我叫{name}，今年{age}岁，明年{age + 1}岁&quot;)
+# 输出: 我叫小明，今年25岁，明年26岁
+print(f&quot;PI 保留两位: {3.14159:.2f}&quot;)   # 输出: PI 保留两位: 3.14
+</code></pre>
+<div class="callout callout-java" role="note"><div class="callout-head"><span class="callout-icon">☕</span><span class="callout-label">Java 对照</span></div><div class="callout-body"><p><strong>不可变性</strong>：Python 的 <code>int</code>、<code>float</code>、<code>str</code>、<code>tuple</code> 和 Java 的 <code>String</code> 一样不可变。<code>s.replace("a", "b")</code> 返回新字符串，原串不变。Python 没有 Java 的 <code>StringBuilder</code> 场景执念，但大量拼接时仍推荐 <code>"".join(list)</code>。</p></div></div>
+<h2 id="1-4-四大容器-list-tuple-dict-set">1.4 四大容器：list / tuple / dict / set</h2>
+<h3 id="总览对照表">总览对照表</h3>
+<table>
+<thead>
+<tr>
+<th>Python</th>
+<th>Java 对应</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list</code></td>
+<td><code>ArrayList</code></td>
+<td>有序、可变、允许重复</td>
+</tr>
+<tr>
+<td><code>tuple</code></td>
+<td>不可变数组（类似 <code>List.of()</code>）</td>
+<td>有序、<strong>不可变</strong>、可作 dict 的 key</td>
+</tr>
+<tr>
+<td><code>dict</code></td>
+<td><code>HashMap</code></td>
+<td>键值对、key 唯一、3.7+ 保持插入序</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td><code>HashSet</code></td>
+<td>无序、去重、支持交并差集</td>
+</tr>
+</tbody>
+</table>
+<h3 id="list-对照-arraylist">list（对照 ArrayList）</h3>
+<pre><code class="language-python">nums = [3, 1, 2]
+nums.append(4)        # add()
+nums.insert(0, 0)     # add(0, 0)
+nums.remove(4)        # 删除第一个值为 4 的元素
+last = nums.pop()     # 弹出末尾元素，last = 2
+nums.sort()           # 原地排序 → [0, 1, 3]
+print(len(nums))      # 3，相当于 size()
+print(1 in nums)      # True，相当于 contains()
+</code></pre>
+<h3 id="切片-start-stop-step-重点-java-完全没有">切片 [start:stop:step]（重点，Java 完全没有）</h3>
+<pre><code class="language-python">s = [0, 1, 2, 3, 4, 5]
+s[1:4]     # [1, 2, 3]   含头不含尾（和 String.substring 一样左闭右开）
+s[:3]      # [0, 1, 2]   省略 start 从头开始
+s[3:]      # [3, 4, 5]   省略 stop 到尾结束
+s[-1]      # 5           负数索引：-1 是最后一个
+s[::2]     # [0, 2, 4]   步长 2
+s[::-1]    # [5, 4, 3, 2, 1, 0]  经典反转
+</code></pre>
+<p>字符串同样支持切片：<code>"hello"[::-1]</code> 得到 <code>'olleh'</code>。</p>
+<h3 id="dict-对照-hashmap">dict（对照 HashMap）</h3>
+<pre><code class="language-python">user = {&quot;name&quot;: &quot;小明&quot;, &quot;age&quot;: 25}
+user[&quot;city&quot;] = &quot;北京&quot;                 # put()
+print(user.get(&quot;age&quot;))                # 25
+print(user.get(&quot;salary&quot;, 0))          # 0，getOrDefault(key, 默认值)
+del user[&quot;city&quot;]                      # remove()
+for k, v in user.items():             # entrySet() 遍历
+    print(f&quot;{k}={v}&quot;)
+print(user.keys(), user.values())     # keySet() / values()
+</code></pre>
+<h3 id="set-对照-hashset">set（对照 HashSet）</h3>
+<pre><code class="language-python">a, b = {1, 2, 3}, {2, 3, 4}
+a | b    # {1, 2, 3, 4}  并集
+a &amp; b    # {2, 3}        交集
+a - b    # {1}           差集
+</code></pre>
+<div class="callout callout-warning" role="note"><div class="callout-head"><span class="callout-icon">⚠️</span><span class="callout-label">注意</span></div><div class="callout-body"><p><strong>可变对象不能作 dict 的 key / set 的元素</strong>（相当于 Java 的 hashCode 约定）。<code>{[1,2]: "x"}</code> 会报 <code>TypeError: unhashable type</code>。要用 tuple： <code>{(1, 2): "x"}</code>。</p></div></div>
+<h3 id="tuple-与拆包">tuple 与拆包</h3>
+<pre><code class="language-python">point = (3, 4)
+x, y = point          # 拆包，Java 里要两句 get
+a, b = 1, 2
+a, b = b, a           # 一行交换两个变量，不用临时变量！现在 a=2, b=1
+first, *rest = [1, 2, 3, 4]   # first=1, rest=[2, 3, 4]
+</code></pre>
+<h2 id="1-5-字符串常用操作">1.5 字符串常用操作</h2>
+<table>
+<thead>
+<tr>
+<th>Python</th>
+<th>Java 对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>s.split(",")</code></td>
+<td><code>s.split(",")</code></td>
+</tr>
+<tr>
+<td><code>",".join(list)</code></td>
+<td><code>String.join(",", list)</code></td>
+</tr>
+<tr>
+<td><code>s.strip()</code></td>
+<td><code>s.trim()</code></td>
+</tr>
+<tr>
+<td><code>s.startswith("ab")</code> / <code>s.endswith("py")</code></td>
+<td>同名方法</td>
+</tr>
+<tr>
+<td><code>s.replace("a", "b")</code></td>
+<td>同名</td>
+</tr>
+<tr>
+<td><code>s.find("x")</code>（找不到返回 -1）</td>
+<td><code>s.indexOf("x")</code></td>
+</tr>
+<tr>
+<td><code>s.upper()</code> / <code>s.lower()</code></td>
+<td>同名</td>
+</tr>
+<tr>
+<td><code>s[::-1]</code> 反转</td>
+<td><code>new StringBuilder(s).reverse()</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">s = &quot;  Hello,Python  &quot;
+print(s.strip().lower().split(&quot;,&quot;))   # ['hello', 'python']
+</code></pre>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>字符串为什么不可变？</strong> 和 Java 的 String 同理：<strong>保证哈希值稳定可作 dict key、线程安全、便于解释器驻留优化（interning）</strong>。追问"那拼接慢怎么办"：答 <code>"".join()</code> 一次分配内存，或列表收集后 join。</p></div></div>
+<h2 id="1-6-控制流">1.6 控制流</h2>
+<div class="callout callout-warning" role="note"><div class="callout-head"><span class="callout-icon">⚠️</span><span class="callout-label">注意</span></div><div class="callout-body"><p><strong>缩进即语法！</strong> Python 用缩进（推荐 4 空格）代替大括号 <code>{}</code>，缩进错了直接 <code>IndentationError</code>。这是 Java 程序员第一天最容易踩的坑——复制代码时务必检查缩进。冒号 <code>:</code> 是代码块的开始标记。</p></div></div>
+<pre><code class="language-python"># if / elif / else（注意是 elif 不是 else if）
+score = 85
+if score &gt;= 90:
+    grade = &quot;A&quot;
+elif score &gt;= 60:
+    grade = &quot;B&quot;
+else:
+    grade = &quot;C&quot;
+
+# for...in：Python 没有 for(int i=0; i&lt;n; i++)，用 range() 生成序列
+for i in range(5):        # 0..4，相当于 for(int i=0; i&lt;5; i++)
+    print(i, end=&quot; &quot;)     # 输出: 0 1 2 3 4
+for i in range(10, 0, -2):  # 10, 8, 6, 4, 2（start, stop, step）
+    pass                  # pass 是空语句占位符，相当于 Java 的 {}
+
+# 遍历容器：直接迭代元素，不需要迭代器仪式
+names = [&quot;甲&quot;, &quot;乙&quot;, &quot;丙&quot;]
+for name in names:
+    print(name)
+for idx, name in enumerate(names):   # 想要下标用 enumerate
+    print(idx, name)
+
+# while 与 Java 一致
+n = 0
+while n &lt; 3:
+    n += 1              # 注意：Python 没有 n++ ！
+
+# match-case（3.10+，比 Java 的 switch 强大，支持结构匹配）
+def http_status(code):
+    match code:
+        case 200:
+            return &quot;OK&quot;
+        case 404:
+            return &quot;Not Found&quot;
+        case 500 | 502:            # 多值匹配
+            return &quot;Server Error&quot;
+        case _:                    # 相当于 default
+            return &quot;Unknown&quot;
+</code></pre>
+<h2 id="1-7-函数">1.7 函数</h2>
+<pre><code class="language-python">def greet(name, greeting=&quot;你好&quot;):      # 默认参数
+    return f&quot;{greeting}, {name}!&quot;
+
+greet(&quot;小明&quot;)                          # 位置参数 → 你好, 小明!
+greet(&quot;小明&quot;, greeting=&quot;早上好&quot;)        # 关键字参数，可读性好
+greet(greeting=&quot;Hi&quot;, name=&quot;小红&quot;)      # 关键字参数可乱序
+
+# *args 收集多余位置参数为元组，**kwargs 收集多余关键字参数为字典
+def demo(*args, **kwargs):
+    print(args)     # (1, 2)
+    print(kwargs)   # {'a': 3}
+demo(1, 2, a=3)
+
+# 多返回值：本质是返回一个 tuple + 自动拆包
+def divmod2(a, b):
+    return a // b, a % b
+q, r = divmod2(10, 3)     # q=3, r=1
+
+# lambda 匿名函数（对照 Java Lambda，但只能写单行表达式）
+square = lambda x: x * x
+nums = [3, 1, 2]
+nums.sort(key=lambda x: -x)           # 降序排序
+
+# 类型注解：不写也能跑，写了 IDE/检查工具更友好（见 2.4 节）
+def add(a: int, b: int) -&gt; int:
+    return a + b
+</code></pre>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong><code>*args</code> 和 <code>**kwargs</code> 是什么？</strong> <code>*args</code> 把多余的位置参数打包成 <strong>tuple</strong>，<code>**kwargs</code> 把多余的关键字参数打包成 <strong>dict</strong>。调用时反向使用 <code>f(*[1,2], **{"a":1})</code> 是"解包传参"。框架里大量用它做参数透传（如装饰器、requests 封装）。<strong>追问可变默认参数陷阱</strong>：<code>def f(x, lst=[])</code> 的默认列表只在函数定义时创建一次，多次调用会共享累积！<strong>正确写法是 <code>def f(x, lst=None)</code>，函数体内 <code>lst = lst or []</code></strong>。</p></div></div>
+<h2 id="1-8-推导式-对照-java-stream-api">1.8 推导式（对照 Java Stream API）</h2>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>Java Stream</th>
+<th>Python 推导式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>map</td>
+<td><code>.stream().map(x -&gt; x*x)</code></td>
+<td><code>[x*x for x in nums]</code></td>
+</tr>
+<tr>
+<td>filter</td>
+<td><code>.filter(x -&gt; x%2==0)</code></td>
+<td><code>[x for x in nums if x % 2 == 0]</code></td>
+</tr>
+<tr>
+<td>转 Map</td>
+<td><code>.collect(toMap(...))</code></td>
+<td><code>{k: v for k, v in pairs}</code></td>
+</tr>
+<tr>
+<td>转 Set</td>
+<td><code>.collect(toSet())</code></td>
+<td><code>{x for x in nums}</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">nums = [1, 2, 3, 4, 5]
+squares = [x * x for x in nums]                # [1, 4, 9, 16, 25]
+evens   = [x for x in nums if x % 2 == 0]      # [2, 4]
+d = {x: x * x for x in nums}                   # {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+matrix = [[1, 2], [3, 4]]
+flat = [n for row in matrix for n in row]      # [1, 2, 3, 4]，嵌套循环展平
+</code></pre>
+<h2 id="1-9-生成器与迭代器">1.9 生成器与迭代器</h2>
+<p>可迭代对象（Iterable，如 list）→ 调用 <code>iter()</code> 得到迭代器（Iterator）→ <code>next()</code> 逐个取值。生成器是<strong>用 <code>yield</code> 写的懒人迭代器</strong>，惰性求值，不一次占内存：</p>
+<pre><code class="language-python">def count_up_to(n):
+    i = 1
+    while i &lt;= n:
+        yield i        # 每次产出 i 并&quot;暂停&quot;，下次 next 从此处继续
+        i += 1
+
+gen = count_up_to(3)
+print(next(gen))   # 1
+print(next(gen))   # 2
+
+# 生成器表达式：把推导式的 [] 换成 ()
+big = (x * x for x in range(10**9))   # 几乎不占内存，算一个吐一个
+# 若写成 [x*x for x in range(10**9)] 会立刻撑爆内存
+total = sum(x * x for x in range(100))  # 传生成器给 sum，边算边加
+</code></pre>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>生成器与列表的区别？</strong> <strong>列表一次性把所有元素算好放内存；生成器用 <code>yield</code> 惰性求值，需要时才计算下一个，内存复杂度 O(1)</strong>。适合处理大文件、无限序列、数据管道（LLM 的流式输出 token 逐块返回就是典型生成器场景）。追问原理：生成器本质是<strong>保存了栈帧状态的可暂停函数</strong>，每次 <code>next()</code> 恢复到上次 <code>yield</code> 处继续执行。</p></div></div>
+<h2 id="1-10-装饰器-对照-java-aop-注解">1.10 装饰器（对照 Java AOP/注解）</h2>
+<p>装饰器 = 接收一个函数、返回一个增强版函数的<strong>高阶函数</strong>，<code>@</code> 只是语法糖：</p>
+<pre><code class="language-python">import time
+from functools import wraps
+
+def timer(func):
+    @wraps(func)   # 保留原函数的 __name__ 等元信息，不写会丢失
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)   # 调用原函数
+        print(f&quot;{func.__name__} 耗时 {time.time() - start:.3f}s&quot;)
+        return result
+    return wrapper
+
+@timer                 # 等价于 slow = timer(slow)
+def slow(n):
+    time.sleep(n)
+    return &quot;done&quot;
+
+print(slow(0.1))   # 输出: slow 耗时 0.101s \n done
+</code></pre>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>装饰器的原理？</strong> <strong><code>@timer</code> 就是 <code>func = timer(func)</code> 的语法糖</strong>——把原函数传给装饰器，用返回的新函数替换原名字。对照 Java：相当于<strong>运行期的 AOP 切面</strong>（日志/计时/权限），但不需要代理框架。带参数的装饰器要再套一层（<code>@retry(3)</code> 是"返回装饰器的函数"）。<strong><code>functools.wraps</code> 的作用</strong>：把被装饰函数的 <code>__name__</code>、<code>__doc__</code> 复制到 wrapper，否则调试和框架（如 Flask 路由注册）会出问题。</p></div></div>
+<h2 id="1-11-面向对象">1.11 面向对象</h2>
+<pre><code class="language-python">class Animal:
+    kind = &quot;动物&quot;                       # 类变量，相当于 static 字段
+
+    def __init__(self, name):           # 构造器；self 相当于 this，必须显式写出
+        self.name = name                # 实例字段不需要提前声明
+
+    def speak(self):
+        return &quot;叫&quot;
+
+    def __str__(self):                  # 相当于 toString()
+        return f&quot;Animal({self.name})&quot;
+
+    def __repr__(self):                 # 调试时显示的&quot;开发者视角&quot;字符串
+        return f&quot;Animal(name={self.name!r})&quot;
+
+    def __len__(self):                  # 让 len(obj) 可用
+        return len(self.name)
+
+    def __eq__(self, other):            # 相当于 equals()
+        return isinstance(other, Animal) and self.name == other.name
+
+    @property                           # 把方法伪装成属性，相当于 getter
+    def upper_name(self):
+        return self.name.upper()
+
+    @staticmethod                       # 静态方法，无 self
+    def is_valid_name(name):
+        return len(name) &gt; 0
+
+    @classmethod                        # 第一个参数是类本身，常用作&quot;工厂构造器&quot;
+    def from_str(cls, s):
+        return cls(s.strip())
+
+class Dog(Animal):                      # 继承
+    def speak(self):                    # 方法重写（Python 天然&quot;多态&quot;）
+        return &quot;汪汪&quot;
+
+d = Dog.from_str(&quot;  旺财 &quot;)
+print(d, d.speak(), d.upper_name, len(d))  # Animal(旺财) 汪汪 旺财 2（property 像属性一样访问，不加括号）
+</code></pre>
+<p>dataclass 一行生成 <code>__init__</code>/<code>__repr__</code>/<code>__eq__</code>，对照 Lombok 的 <code>@Data</code>：</p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+@dataclass
+class User:
+    name: str
+    age: int = 0
+
+u = User(&quot;小明&quot;, 25)
+print(u)                  # User(name='小明', age=25)
+</code></pre>
+<div class="callout callout-java" role="note"><div class="callout-head"><span class="callout-icon">☕</span><span class="callout-label">Java 对照</span></div><div class="callout-body"><p><strong>鸭子类型</strong>：Python 不做接口检查——"走起来像鸭子、叫起来像鸭子，那就是鸭子"。任何对象只要有 <code>speak()</code> 方法就能当 Animal 用，不需要 implements。这让 Python 的多态完全靠约定，灵活但要求文档/类型注解补足。</p></div></div>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong><code>__str__</code> 与 <code>__repr__</code> 的区别？</strong> <code>__str__</code> 给<strong>用户看</strong>（<code>print()</code> 调用它），追求可读；<code>__repr__</code> 给<strong>开发者看</strong>（REPL 直接回显、日志里 <code>%r</code>），追求无歧义、最好是能还原对象的表达式。只写一个时优先 <code>__repr__</code>，因为 <code>__str__</code> 缺省会回退到 <code>__repr__</code>。</p></div></div>
+<h2 id="1-12-异常">1.12 异常</h2>
+<div class="callout callout-java" role="note"><div class="callout-head"><span class="callout-icon">☕</span><span class="callout-label">Java 对照</span></div><div class="callout-body"><p>Python <strong>没有 checked/unchecked 之分</strong>，所有异常都是"运行时"的，编译（解释）器不强制你 catch。靠文档和自觉，测试更重要。</p></div></div>
+<pre><code class="language-python"># 对照 Java 的 try/catch/finally
+try:
+    n = int(&quot;abc&quot;)
+except ValueError as e:              # 捕获具体异常，e 是异常对象
+    print(f&quot;转换失败: {e}&quot;)
+except (TypeError, KeyError):        # 一次捕获多种
+    pass
+else:                                # try 块没抛异常才执行（Java 没有）
+    print(&quot;一切正常&quot;)
+finally:
+    print(&quot;无论如何都执行&quot;)           # 与 Java finally 一致
+
+# 抛出异常：raise（对照 throw）
+def withdraw(balance, amount):
+    if amount &gt; balance:
+        raise ValueError(f&quot;余额不足: 当前 {balance}&quot;)
+    return balance - amount
+
+# 自定义异常：继承 Exception（对照 extends RuntimeException）
+class InsufficientFundsError(Exception):
+    &quot;&quot;&quot;余额不足&quot;&quot;&quot;
+    pass
+</code></pre>
+<div class="callout callout-warning" role="note"><div class="callout-head"><span class="callout-icon">⚠️</span><span class="callout-label">注意</span></div><div class="callout-body"><p>不要写裸 <code>except:</code>（会连 <code>KeyboardInterrupt</code> 都吞掉），至少写 <code>except Exception:</code>。捕获范围越小越好。</p></div></div>
+<h2 id="1-13-模块与包">1.13 模块与包</h2>
+<ul>
+<li>一个 <code>.py</code> 文件就是一个<strong>模块</strong>（module）；含 <code>__init__.py</code> 的目录是<strong>包</strong>（package，对照 Java package）。</li>
+<li><code>import</code> 机制：首次导入时<strong>执行整个模块文件</strong>并缓存到 <code>sys.modules</code>，重复导入不重复执行（有点像类加载 + 单例）。</li>
+</ul>
+<pre><code class="language-python">import json                    # 导入整个模块
+from collections import Counter  # 只导入指定名字
+import os.path as osp          # 起别名（对照 import static 的习惯用法）
+</code></pre>
+<pre><code class="language-python"># 每个模块都有内置变量 __name__：
+# 直接运行时 __name__ == &quot;__main__&quot;；被 import 时等于模块名
+def main():
+    print(&quot;入口逻辑&quot;)
+
+if __name__ == &quot;__main__&quot;:      # 对照 public static void main
+    main()
+</code></pre>
+<p>这个惯用法让同一个文件<strong>既能当脚本跑、又能被 import 而不触发入口逻辑</strong>。相对导入（包内部）：<code>from . import utils</code>、<code>from ..core import engine</code>（<code>.</code> 当前包，<code>..</code> 上级包）。</p>
+<h2 id="1-14-常用标准库速览">1.14 常用标准库速览</h2>
+<pre><code class="language-python"># os / pathlib：文件系统操作（对照 java.io.File / NIO Path）
+from pathlib import Path
+p = Path(&quot;demo.txt&quot;)            # / 运算符可拼路径：Path(&quot;data&quot;) / &quot;a.txt&quot;
+print(p.exists())               # False（demo.txt 下一节才会创建），读文本用 p.read_text(encoding=&quot;utf-8&quot;)
+
+# json：序列化（对照 Jackson）
+import json
+s = json.dumps({&quot;name&quot;: &quot;小明&quot;}, ensure_ascii=False)   # 对象 → 字符串
+obj = json.loads(s)                                    # 字符串 → dict
+
+# datetime
+from datetime import datetime, timedelta
+now = datetime.now()
+print(now.strftime(&quot;%Y-%m-%d %H:%M&quot;))   # 格式化输出
+tomorrow = now + timedelta(days=1)      # 日期加减
+
+# collections：两大神器
+from collections import Counter, defaultdict
+cnt = Counter(&quot;abracadabra&quot;)            # 元素计数，高频面试工具
+print(cnt.most_common(2))               # [('a', 5), ('b', 2)]
+dd = defaultdict(list)                  # 访问不存在的 key 自动建默认值
+dd[&quot;a&quot;].append(1)                       # 不用先判 key 是否存在
+
+# itertools：迭代器工具集
+from itertools import chain, islice
+list(chain([1, 2], [3, 4]))             # [1, 2, 3, 4] 拼接
+list(islice(range(100), 5))             # [0, 1, 2, 3, 4] 惰性截取
+
+# re：正则（对照 java.util.regex）
+import re
+re.findall(r&quot;\d+&quot;, &quot;a1b22c333&quot;)         # ['1', '22', '333']
+</code></pre>
+<h2 id="1-15-文件读写与-with-上下文管理器-对照-try-with-resources">1.15 文件读写与 with 上下文管理器（对照 try-with-resources）</h2>
+<pre><code class="language-python"># with 保证文件自动关闭，等价于 Java 的 try-with-resources
+with open(&quot;demo.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+    f.write(&quot;第一行\n&quot;)
+
+with open(&quot;demo.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+    content = f.read()          # 也可 for line in f: 逐行惰性读
+
+# 读大文件：逐行迭代，内存友好（生成器思想的应用）
+with open(&quot;demo.txt&quot;, encoding=&quot;utf-8&quot;) as f:
+    for line in f:
+        pass
+</code></pre>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>with 语句的原理？</strong> 上下文管理器协议：对象实现 <code>__enter__()</code> 和 <code>__exit__()</code> 两个方法，<code>with</code> 进入时调前者、<strong>无论是否抛异常退出时都调后者</strong>（对照 try-with-resources 依赖 <code>AutoCloseable</code>）。自己也能写：<code>class MyResource: def __enter__/__exit__...</code>，或用 <code>contextlib.contextmanager</code> 装饰一个含 <code>yield</code> 的函数快速实现。</p></div></div>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>GIL（全局解释器锁）是什么？</strong> CPython 解释器内部的一把全局锁，<strong>同一时刻只允许一个线程执行 Python 字节码</strong>，因此多线程无法利用多核做 CPU 密集计算。应对：<strong>CPU 密改用 <code>multiprocessing</code>（多进程绕开 GIL）；IO 密集（网络/文件/调大模型 API）多线程依然有效</strong>，因为线程在 IO 等待时会释放 GIL。LLM 应用绝大多数是 IO 密集，所以 GIL 对 AI 岗位影响很小。</p></div></div>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>深拷贝与浅拷贝的区别？</strong> 赋值 <code>b = a</code> 只是<strong>起别名</strong>（同一块内存）；<code>copy.copy(a)</code> 是<strong>浅拷贝</strong>——新容器但内部元素仍共享引用，改嵌套列表会互相影响；<code>copy.deepcopy(a)</code> 是<strong>深拷贝</strong>——递归复制全部层级，完全独立。Java 对照：<code>clone()</code> 默认浅拷贝。切片 <code>a[:]</code>、<code>list(a)</code> 也都是浅拷贝。</p></div></div>
+<p><img alt="本章思维导图" src="assets/mindmap-ch1-2.png" /></p>
+<h2 id="本章小结">本章小结</h2>
+<ol>
+<li>Python 是动态类型、解释执行的语言，变量赋值即创建，<code>f-string</code>、<code>type()</code>、不可变类型是第一课。</li>
+<li>四大容器 list/tuple/dict/set 分别对照 ArrayList/不可变数组/HashMap/HashSet，切片 <code>[start:stop:step]</code> 是 Python 独有的利器。</li>
+<li>缩进即语法；控制流记住 <code>elif</code>、<code>range()</code>、<code>enumerate()</code> 和 3.10+ 的 <code>match-case</code>。</li>
+<li>函数默认参数/<code>*args</code>/<code>**kwargs</code>/多返回值是框架源码里最常见的写法；推导式替代 Java Stream。</li>
+<li>生成器（<code>yield</code>）惰性求值省内存，装饰器（<code>@</code>）是运行期 AOP——两者都是面试高频。</li>
+<li>OOP 靠魔术方法和鸭子类型，<code>@dataclass</code> 对标 Lombok；<code>with</code> 对标 try-with-resources。</li>
+</ol>
+<h2 id="速问速答">速问速答</h2>
+<p><strong>Q1：Python 的 <code>None</code> 和 Java 的 <code>null</code> 一样吗？</strong> 语义类似，但 <code>None</code> 是单例对象，判断用 <code>is None</code> 而非 <code>==</code>。</p>
+<p><strong>Q2：<code>==</code> 和 <code>is</code> 的区别？</strong> <code>==</code> 比值（调 <code>__eq__</code>），<code>is</code> 比身份（内存地址，相当于 Java 的 <code>==</code>）。</p>
+<p><strong>Q3：tuple 和 list 怎么选？</strong> 数据不变、要作 dict key、或表示固定结构（如坐标）用 tuple；其余用 list。</p>
+<p><strong>Q4：<code>range(10**9)</code> 会撑爆内存吗？</strong> 不会，range 是惰性序列，只占 O(1) 内存。</p>
+<p><strong>Q5：<code>*args</code> 和 <code>**kwargs</code> 分别打包成什么类型？</strong> tuple 和 dict。</p>
+<p><strong>Q6：装饰器里为什么要 <code>functools.wraps</code>？</strong> 保留原函数的 <code>__name__</code>/<code>__doc__</code>，否则元信息被 wrapper 覆盖。</p>
+<p><strong>Q7：<code>if __name__ == "__main__"</code> 的作用？</strong> 让模块被 import 时不执行脚本入口，仅直接运行时才执行。</p>
+<p><strong>Q8：Python 怎么交换两个变量？</strong> <code>a, b = b, a</code>，利用 tuple 拆包，无需临时变量。</p>
+<h1 class="chapter-h1" id="chapter-2">第2章 Python 工程化基础</h1>
+<blockquote>
+<p>本章目标：从"能写脚本"升级到"能进团队做项目"——环境隔离、依赖管理、项目结构、类型检查、测试与调试。</p>
+</blockquote>
+<h2 id="2-1-虚拟环境-venv">2.1 虚拟环境：venv</h2>
+<p><strong>为什么必须用</strong>：Python 的包默认装在解释器全局，项目 A 要 <code>langchain==0.1</code>、项目 B 要 <code>langchain==0.2</code> 就会冲突。虚拟环境给每个项目一套独立的解释器+依赖副本——思想类似 Maven 按项目隔离依赖坐标，但更彻底（连 Python 版本都能隔离）。</p>
+<pre><code class="language-bash"># 创建（在项目根目录执行，.venv 是社区惯例命名）
+python -m venv .venv
+
+# 激活（激活后 python/pip 都指向该环境）
+source .venv/bin/activate        # macOS / Linux
+.venv\Scripts\activate           # Windows CMD
+# 激活成功标志：命令行提示符前出现 (.venv)
+
+deactivate                       # 退出虚拟环境
+</code></pre>
+<div class="callout callout-warning" role="note"><div class="callout-head"><span class="callout-icon">⚠️</span><span class="callout-label">注意</span></div><div class="callout-body"><p>新人最常犯的错：<strong>装了包却装到了全局环境</strong>。激活后先 <code>which python</code>（Windows 用 <code>where python</code>）确认路径指向 <code>.venv</code> 再 pip install。项目目录里的 <code>.venv</code> 不要提交 Git（写进 <code>.gitignore</code>）。</p></div></div>
+<h2 id="2-2-pip-与-requirements-txt">2.2 pip 与 requirements.txt</h2>
+<pre><code class="language-bash">pip install requests            # 安装（对照 mvn dependency）
+pip install &quot;fastapi==0.110&quot;    # 锁定版本
+pip uninstall requests          # 卸载
+pip list                        # 查看已装包
+pip show requests               # 查看包详情
+
+# 冻结当前环境全部依赖（对照锁定 dependencyManagement）
+pip freeze &gt; requirements.txt
+# 在新机器一键还原
+pip install -r requirements.txt
+</code></pre>
+<p>requirements.txt 长这样：</p>
+<pre><code class="language-text">fastapi==0.110.0
+openai==1.30.0
+pytest==8.2.0
+</code></pre>
+<p>国内网络慢，换镜像源加速：</p>
+<pre><code class="language-bash"># 单次使用
+pip install requests -i https://pypi.tuna.tsinghua.edu.cn/simple
+# 永久配置（推荐）
+pip config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
+</code></pre>
+<div class="callout callout-tip" role="note"><div class="callout-head"><span class="callout-icon">💡</span><span class="callout-label">提示</span></div><div class="callout-body"><p>团队项目里还会见到 <code>uv</code>（Rust 写的极速 pip 替代品）、<code>poetry</code>、<code>conda</code>。面试答"venv + pip + requirements.txt"是标准答案，知道 uv 是加分项。</p></div></div>
+<h2 id="2-3-标准项目结构-src-布局">2.3 标准项目结构（src 布局）</h2>
+<pre><code class="language-text">my_llm_app/
+├── .venv/                  # 虚拟环境（不入库）
+├── .gitignore
+├── README.md
+├── requirements.txt        # 或 pyproject.toml
+├── src/
+│   └── my_llm_app/         # 真正的包，名字与项目一致
+│       ├── __init__.py
+│       ├── main.py         # 入口：if __name__ == &quot;__main__&quot;
+│       ├── core/           # 核心业务
+│       │   ├── __init__.py
+│       │   └── engine.py
+│       └── api/            # 接口层
+│           ├── __init__.py
+│           └── routes.py
+└── tests/                  # 测试与源码平级
+    ├── __init__.py
+    └── test_engine.py
+</code></pre>
+<p>src 布局的好处：测试时必须 <code>pip install -e .</code> 或配好路径才能导入包，<strong>逼你在"已安装"状态下测试</strong>，避免"本地能跑、上线找不到模块"。</p>
+<h2 id="2-4-typing-类型提示与-mypy-java-程序员的安心丸">2.4 typing 类型提示与 mypy（Java 程序员的安心丸）</h2>
+<p>Python 的类型注解<strong>不影响运行</strong>，但给 IDE 补全、文档和静态检查用：</p>
+<pre><code class="language-python">from typing import Optional
+
+def find_user(uid: int, active: bool = True) -&gt; Optional[dict]:
+    &quot;&quot;&quot;返回用户字典，找不到返回 None（相当于 Java 的 Optional）&quot;&quot;&quot;
+    if uid &gt; 0:
+        return {&quot;id&quot;: uid, &quot;active&quot;: active}
+    return None
+
+names: list[str] = [&quot;甲&quot;, &quot;乙&quot;]        # 3.9+ 内置泛型写法
+mapping: dict[str, int] = {}
+uid: int | None = None                 # 3.10+ 联合类型，相当于 Integer 可空
+</code></pre>
+<p>mypy 是静态类型检查器，跑一遍相当于"编译期检查"：</p>
+<pre><code class="language-bash">pip install mypy
+mypy src/        # 类型不匹配会报错，代码照常能跑，但 CI 可拦截
+</code></pre>
+<div class="callout callout-java" role="note"><div class="callout-head"><span class="callout-icon">☕</span><span class="callout-label">Java 对照</span></div><div class="callout-body"><p>类型注解是"可选的静态层"：运行时完全不强制（传错类型注解不报运行时错），这点和 Java 的编译期强约束本质不同。工程实践：<strong>函数签名必写注解，局部变量可省</strong>。</p></div></div>
+<h2 id="2-5-pytest-快速上手-对照-junit">2.5 pytest 快速上手（对照 JUnit）</h2>
+<table>
+<thead>
+<tr>
+<th>JUnit 5</th>
+<th>pytest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@Test</code></td>
+<td>函数名以 <code>test_</code> 开头即可，无需注解</td>
+</tr>
+<tr>
+<td><code>assertEquals(a, b)</code></td>
+<td><code>assert a == b</code>（原生断言，失败自动展开差异）</td>
+</tr>
+<tr>
+<td><code>@BeforeEach</code></td>
+<td>fixture（<code>@pytest.fixture</code>）</td>
+</tr>
+<tr>
+<td><code>assertThrows</code></td>
+<td><code>pytest.raises</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"># tests/test_calc.py
+import pytest
+from my_llm_app.core.engine import add   # 假设被测函数；需先 pip install -e . 以安装态导入（见 2.3 src 布局）
+
+class TestAdd:                                # 测试类：类名 Test 开头
+    def test_add_positive(self):              # 类中测试方法第一个参数必须是 self（fixture 以参数名注入）
+        assert add(1, 2) == 3
+
+    def test_add_negative(self):
+        assert add(-1, -1) == -2
+
+    def test_type_error(self):
+        with pytest.raises(TypeError):        # 断言抛异常
+            add(&quot;1&quot;, 2)
+
+@pytest.fixture                               # 相当于 @BeforeEach 的准备逻辑
+def sample_user():
+    return {&quot;name&quot;: &quot;小明&quot;, &quot;age&quot;: 25}
+
+def test_user_name(sample_user):              # fixture 以参数名注入
+    assert sample_user[&quot;name&quot;] == &quot;小明&quot;
+</code></pre>
+<pre><code class="language-bash">pip install pytest
+pytest -v                    # 运行全部测试，-v 显示每个用例
+pytest tests/test_calc.py -k &quot;add&quot;   # 只跑名字含 add 的用例
+</code></pre>
+<h2 id="2-6-调试-breakpoint-pdb-与-logging">2.6 调试：breakpoint / pdb 与 logging</h2>
+<pre><code class="language-python">def process(items):
+    total = 0
+    for it in items:
+        breakpoint()          # 程序到此暂停，进入 pdb 交互调试器
+        total += it * 2
+    return total
+
+process([1, 2, 3])
+</code></pre>
+<p>pdb 一行流常用命令：<code>n</code>（下一步，step over）、<code>s</code>（步入，step into）、<code>c</code>（继续运行）、<code>p 变量名</code>（打印）、<code>l</code>（看源码位置）、<code>q</code>（退出）。临时快速调试也可直接 <code>print()</code>，但 breakpoint 能查看整个调用栈。</p>
+<p>print 只能救急，正式项目用 logging（对照 SLF4J/Logback）：</p>
+<pre><code class="language-python">import logging
+
+logging.basicConfig(
+    level=logging.INFO,                          # 级别：DEBUG &lt; INFO &lt; WARNING &lt; ERROR &lt; CRITICAL
+    format=&quot;%(asctime)s [%(levelname)s] %(name)s: %(message)s&quot;,
+)
+logger = logging.getLogger(__name__)             # 按模块名取 logger，类似 LoggerFactory
+
+logger.debug(&quot;调试细节&quot;)        # 默认级别 INFO，这条不输出
+logger.info(&quot;服务启动完成&quot;)
+logger.warning(&quot;配置缺失，使用默认值&quot;)
+logger.error(&quot;调用 LLM 接口失败&quot;, exc_info=True)  # 附带异常堆栈
+</code></pre>
+<div class="callout callout-tip" role="note"><div class="callout-head"><span class="callout-icon">💡</span><span class="callout-label">提示</span></div><div class="callout-body"><p>AI 应用排障三件套：<code>logging</code> 记录每次 LLM 调用的 prompt/耗时/token 数；<code>breakpoint()</code> 本地单步；把 <code>level</code> 做成环境变量，线上 INFO、开发 DEBUG。</p></div></div>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>为什么生产环境不用 print 而用 logging？</strong> logging 支持<strong>级别控制（不改代码即可调输出量）、统一格式（时间戳/模块名/级别）、多输出目标（控制台/文件/远程）、按模块独立配置</strong>；print 全都没有，且难以关闭。LLM 应用里日志还是追踪 token 消耗与 bad case 复盘的主要依据。</p></div></div>
+<p><img alt="本章思维导图" src="assets/mindmap-ch1-2.png" /></p>
+<h2 id="本章小结_1">本章小结</h2>
+<ol>
+<li>虚拟环境 venv 给每个项目独立隔离依赖，激活后再 pip，是工程化的第一步。</li>
+<li><code>pip freeze &gt; requirements.txt</code> + <code>pip install -r</code> 实现依赖冻结与还原；国内配清华镜像源提速。</li>
+<li>src 布局 + <code>__init__.py</code> + tests 平级目录，是社区标准项目骨架。</li>
+<li>类型注解 + mypy 给动态语言补一层静态保障，函数签名必写。</li>
+<li>pytest 用命名约定代替注解，fixture 注入依赖，比 JUnit 更简洁。</li>
+<li>调试用 <code>breakpoint()</code> 进 pdb；正式代码用 logging 分级输出。</li>
+</ol>
+<h2 id="速问速答_1">速问速答</h2>
+<p><strong>Q1：为什么每个项目都要建虚拟环境？</strong> 隔离依赖版本，避免不同项目的包互相冲突污染全局解释器。</p>
+<p><strong>Q2：如何复现别人项目的依赖？</strong> <code>pip install -r requirements.txt</code>。</p>
+<p><strong>Q3：<code>pip freeze</code> 和手写 requirements.txt 的区别？</strong> freeze 是"当前环境精确快照"（含间接依赖），手写通常只列直接依赖并指定版本范围。</p>
+<p><strong>Q4：类型注解写错了程序会报错吗？</strong> 运行时不会，注解仅供 IDE/mypy 静态检查使用。</p>
+<p><strong>Q5：pytest 如何识别测试用例？</strong> 文件名 <code>test_*.py</code>、类名 <code>Test*</code>、函数名 <code>test_*</code> 的命名约定，无需注解。</p>
+<p><strong>Q6：pytest 的 fixture 相当于 JUnit 的什么？</strong> <code>@BeforeEach</code>/<code>@BeforeAll</code> 的准备逻辑，但以参数注入方式使用，更灵活。</p>
+<p><strong>Q7：pdb 里 <code>n</code> 和 <code>s</code> 的区别？</strong> <code>n</code> 步过（不进入函数内部），<code>s</code> 步入（进入被调函数）。</p>
+<p><strong>Q8：logging 的五个级别是什么？</strong> DEBUG、INFO、WARNING、ERROR、CRITICAL，默认只输出 WARNING 及以上。</p>
+
+<hr>
+
+<h1 class="chapter-h1" id="chapter-3">第3章 FastAPI Web 项目实战（AI 岗位主流框架）</h1>
+<p>如果你用 Spring Boot 写过 REST 接口，这一章会让你有"换皮不换骨"的感觉：FastAPI 就是 Python 界的 Spring Boot——有路由、有依赖注入、有自动校验、有全局异常处理，甚至连"拦截器/AOP"都有对应物。而且它目前是所有 AI 大模型应用（OpenAI 官方 SDK 示例、LangChain 服务端、各类 RAG 项目）事实上的 Web 框架标准，面试 Python+AI 岗位几乎必问。</p>
+<p>本章全程与 Spring Boot 对照，所有代码基于 <strong>Python 3.10+、FastAPI 最新稳定版、Pydantic v2</strong>（注意 v2 与 v1 语法差异很大，网上老教程里的 <code>.dict()</code>、<code>class Config</code> 都过时了，本章全部使用 <code>model_dump()</code>、<code>ConfigDict</code> 新语法）。</p>
+<h2 id="3-1-为什么是-fastapi">3.1 为什么是 FastAPI</h2>
+<p>先给结论，再讲原因。三个核心卖点：</p>
+<ol>
+<li><strong>异步原生</strong>：基于 ASGI（对标 Java 的 Servlet 规范，但天然异步），底层用 Starlette + Uvicorn，单进程就能扛住上万并发 IO 请求，性能接近 Node.js 和 Go，远超 Flask/Django 同步模式。对大模型调用这种"等 API 返回要几秒"的 IO 密集场景，异步意味着一个 worker 可以同时挂起几百个请求等结果。</li>
+<li><strong>自动生成 Swagger 文档</strong>：写完接口，打开 <code>/docs</code> 就是可交互的 OpenAPI 文档，不用像 Java 那样配 springdoc/Swagger 注解。</li>
+<li><strong>类型安全</strong>：靠 Python 类型注解 + Pydantic 自动完成请求校验和序列化，少了大量手写校验代码。</li>
+</ol>
+<p>三个框架一句话对比：</p>
+<table>
+<thead>
+<tr>
+<th>框架</th>
+<th>一句话定位</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flask</td>
+<td>极简微框架，啥都要自己装插件</td>
+<td>小工具、教学</td>
+</tr>
+<tr>
+<td>Django</td>
+<td>大而全全家桶（ORM/Admin/模板）</td>
+<td>传统 CMS、管理后台</td>
+</tr>
+<tr>
+<td>FastAPI</td>
+<td>现代异步 API 框架，文档自动、类型安全</td>
+<td><strong>REST API、微服务、AI 应用（首选）</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>"FastAPI / Flask / Django 怎么选？"为什么 AI 岗位都用 FastAPI？</strong>
+核心答案：<strong>FastAPI 原生支持 async 异步，IO 密集的大模型调用场景下并发能力远超同步的 Flask/Django；同时基于 Pydantic 的类型注解自动完成请求校验和 OpenAPI 文档生成，开发效率高</strong>。Flask 太简陋（异步、校验、文档都要插件），Django 太重（为服务端渲染设计，做纯 API 是杀鸡用牛刀）。AI 应用本质是"调用大模型 API 的后端服务"，IO 密集 + 纯 JSON API，正好踩在 FastAPI 的甜区上。</p></div></div>
+<h2 id="3-2-环境搭建与-hello-world">3.2 环境搭建与 Hello World</h2>
+<pre><code class="language-bash"># 建议先在第2章学的 venv 虚拟环境里操作
+pip install fastapi &quot;uvicorn[standard]&quot;
+</code></pre>
+<p><code>uvicorn</code> 是 ASGI 服务器，角色对标 Spring Boot 内嵌的 Tomcat。<code>[standard]</code> 会装自动重载等增强组件。</p>
+<p>新建 <code>main.py</code>：</p>
+<pre><code class="language-python">from fastapi import FastAPI
+
+app = FastAPI(title=&quot;我的第一个FastAPI应用&quot;)
+
+@app.get(&quot;/&quot;)
+def hello():
+    return {&quot;message&quot;: &quot;Hello FastAPI&quot;}
+</code></pre>
+<p>启动（<code>--reload</code> 热重载，改代码自动重启，类似 DevTools）：</p>
+<pre><code class="language-bash">uvicorn main:app --reload
+# main 是文件名 main.py，app 是文件里的 FastAPI 实例名
+</code></pre>
+<p>输出示例：</p>
+<pre><code class="language-text">INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Application startup complete.
+</code></pre>
+<p>然后浏览器访问两个地址，感受一下什么叫"文档白送"：</p>
+<ul>
+<li><code>http://127.0.0.1:8000/docs</code> —— Swagger UI 可交互文档（可以直接点 Try it out 调接口）</li>
+<li><code>http://127.0.0.1:8000/redoc</code> —— ReDoc 风格文档</li>
+</ul>
+<div class="callout callout-java" role="note"><div class="callout-head"><span class="callout-icon">☕</span><span class="callout-label">Java 对照</span></div><div class="callout-body"><p>Spring Boot 里你要 <code>@RestController</code> + <code>@RequestMapping</code> 一个类，再配 springdoc 才有 <code>/swagger-ui</code>。FastAPI 里一个函数一个装饰器，文档零配置自动生成。Java 的"类 + 方法"结构，在 FastAPI 里就是"模块 + 函数"。</p></div></div>
+<h2 id="3-3-路由与请求-四种-http-方法-三类参数">3.3 路由与请求：四种 HTTP 方法 + 三类参数</h2>
+<p>直接上对照表，这是本章最值得截图保存的一张：</p>
+<table>
+<thead>
+<tr>
+<th>Spring Boot</th>
+<th>FastAPI</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@RestController</code></td>
+<td><code>app = FastAPI()</code></td>
+<td>应用入口</td>
+</tr>
+<tr>
+<td><code>@GetMapping("/users/{id}")</code></td>
+<td><code>@app.get("/users/{id}")</code></td>
+<td>查询</td>
+</tr>
+<tr>
+<td><code>@PostMapping</code></td>
+<td><code>@app.post</code></td>
+<td>新增</td>
+</tr>
+<tr>
+<td><code>@PutMapping</code></td>
+<td><code>@app.put</code></td>
+<td>整体更新</td>
+</tr>
+<tr>
+<td><code>@DeleteMapping</code></td>
+<td><code>@app.delete</code></td>
+<td>删除</td>
+</tr>
+<tr>
+<td><code>@PathVariable Long id</code></td>
+<td><code>id: int</code>（写在函数参数里）</td>
+<td>路径参数</td>
+</tr>
+<tr>
+<td><code>@RequestParam(defaultValue="1")</code></td>
+<td><code>page: int = 1</code></td>
+<td>查询参数</td>
+</tr>
+<tr>
+<td><code>@RequestBody UserDTO dto</code></td>
+<td><code>dto: UserSchema</code>（Pydantic 模型）</td>
+<td>请求体</td>
+</tr>
+<tr>
+<td><code>@Valid</code> + JSR-303</td>
+<td>Pydantic 字段自动校验</td>
+<td>校验</td>
+</tr>
+</tbody>
+</table>
+<p>一个覆盖全部参数类型的例子：</p>
+<pre><code class="language-python">from fastapi import FastAPI
+
+app = FastAPI()
+
+# 内存模拟数据库
+fake_db = {1: &quot;《三体》&quot;, 2: &quot;《流浪地球》&quot;}
+
+# GET：路径参数 + 查询参数
+@app.get(&quot;/books/{book_id}&quot;)
+def get_book(book_id: int, verbose: bool = False):
+    &quot;&quot;&quot;路径参数 book_id 自动转成 int，转换失败返回 422&quot;&quot;&quot;
+    book = fake_db.get(book_id, &quot;不存在&quot;)
+    return {&quot;book_id&quot;: book_id, &quot;title&quot;: book, &quot;verbose&quot;: verbose}
+
+# POST：新增（title 是简单类型 → 默认按查询参数接收；用请求体需 Pydantic 模型，见 3.4 节）
+@app.post(&quot;/books/{book_id}&quot;)
+def create_book(book_id: int, title: str):
+    fake_db[book_id] = title
+    return {&quot;msg&quot;: &quot;创建成功&quot;, &quot;book_id&quot;: book_id}
+
+# PUT：更新
+@app.put(&quot;/books/{book_id}&quot;)
+def update_book(book_id: int, title: str):
+    fake_db[book_id] = title
+    return {&quot;msg&quot;: &quot;更新成功&quot;}
+
+# DELETE：删除
+@app.delete(&quot;/books/{book_id}&quot;)
+def delete_book(book_id: int):
+    fake_db.pop(book_id, None)
+    return {&quot;msg&quot;: &quot;删除成功&quot;}
+</code></pre>
+<p>启动后测试（也可直接在 <code>/docs</code> 页面点按钮）：</p>
+<pre><code class="language-bash">curl &quot;http://127.0.0.1:8000/books/1?verbose=true&quot;
+# {&quot;book_id&quot;:1,&quot;title&quot;:&quot;《三体》&quot;,&quot;verbose&quot;:true}
+</code></pre>
+<p>关键规则，三句话记住：</p>
+<ul>
+<li>参数出现在<strong>路径字符串</strong>里 → 路径参数（对应 <code>@PathVariable</code>）</li>
+<li>参数是<strong>简单类型</strong>（int/str/bool）且不在路径里 → 查询参数（对应 <code>@RequestParam</code>）</li>
+<li>参数是 <strong>Pydantic 模型</strong> → 请求体（对应 <code>@RequestBody</code>）</li>
+</ul>
+<div class="callout callout-tip" role="note"><div class="callout-head"><span class="callout-icon">💡</span><span class="callout-label">提示</span></div><div class="callout-body"><p>FastAPI 靠<strong>参数类型注解 + 默认值</strong>推断参数来源，不需要任何注解标记。路径参数想加校验可以用 <code>book_id: Annotated[int, Path(gt=0)]</code>，查询参数用 <code>Query(max_length=10)</code>，和 Pydantic 的 <code>Field</code> 是一家。</p></div></div>
+<h2 id="3-4-pydantic-v2-模型-请求校验与响应序列化">3.4 Pydantic v2 模型：请求校验与响应序列化</h2>
+<p>Pydantic 模型 ≈ Java 的 DTO + Bean Validation（<code>@NotNull</code>、<code>@Size</code> 那一套），但声明即校验，不用注解处理器。</p>
+<pre><code class="language-python">from pydantic import BaseModel, Field, ConfigDict
+
+class Message(BaseModel):
+    role: str = Field(pattern=&quot;^(user|assistant|system)$&quot;)  # 正则约束
+    content: str = Field(min_length=1, max_length=2000)     # 长度约束
+
+class ChatRequest(BaseModel):
+    model: str = Field(default=&quot;deepseek-chat&quot;, max_length=50)
+    temperature: float = Field(default=0.7, ge=0, le=2)     # 数值范围
+    messages: list[Message]                                  # 嵌套模型列表
+
+class ChatResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)  # 允许从 ORM 对象转换（v2 写法！）
+    id: int
+    answer: str
+</code></pre>
+<p>在接口里使用：</p>
+<pre><code class="language-python">@app.post(&quot;/chat&quot;, response_model=ChatResponse)
+def chat(req: ChatRequest):
+    # 能走到这里，说明 req 已通过全部校验；校验失败 FastAPI 自动返回 422
+    data = req.model_dump()          # v2：模型 → dict（v1 的 .dict() 已废弃）
+    print(data[&quot;messages&quot;][0][&quot;content&quot;])
+    return ChatResponse(id=1, answer=f&quot;收到 {len(req.messages)} 条消息&quot;)
+</code></pre>
+<p>校验失败的响应示例（不用写一行校验代码）：</p>
+<pre><code class="language-json">{
+  &quot;detail&quot;: [
+    {
+      &quot;type&quot;: &quot;float_parsing&quot;,
+      &quot;loc&quot;: [&quot;body&quot;, &quot;temperature&quot;],
+      &quot;msg&quot;: &quot;Input should be a valid number, unable to parse string as a number&quot;,
+      &quot;input&quot;: &quot;abc&quot;
+    }
+  ]
+}
+</code></pre>
+<p>（不同 Pydantic 版本的 <code>msg</code>/<code>input</code> 字段略有差异，以你本地实测输出为准。）</p>
+<p>三个必背要点：</p>
+<ol>
+<li><strong><code>model_dump()</code> / <code>model_dump_json()</code></strong>：模型转 dict / JSON 字符串（v2 新 API）。</li>
+<li><strong><code>response_model</code></strong>：声明在装饰器上，FastAPI 会用它<strong>过滤和序列化返回值</strong>——你返回的对象里多余的字段（比如密码哈希）会被自动剔除，相当于 Java 里手写 VO 转换。</li>
+<li><strong>嵌套模型</strong>：<code>list[Message]</code> 这种组合直接写类型注解即可，校验会递归进行。</li>
+</ol>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>"Pydantic 的校验原理是什么？"</strong>（高频）
+核心答案：<strong>Pydantic 基于 Python 类型注解，在模型实例化时把输入数据按声明类型进行强制转换（coercion）和约束校验</strong>。v2 版本底层用 Rust 写的 <code>pydantic-core</code>，比 v1 快 5~10 倍。校验分两层：类型层（<code>int</code>、<code>str</code>、<code>list[Message]</code> 等负责解析转换）和约束层（<code>Field(gt=0, max_length=...)</code> 负责业务规则），任何一层失败都抛出包含精确错误路径的 <code>ValidationError</code>，FastAPI 捕获后统一返回 <strong>422 Unprocessable Entity</strong>。</p></div></div>
+<h2 id="3-5-请求生命周期-一个请求在-fastapi-里的旅程">3.5 请求生命周期：一个请求在 FastAPI 里的旅程</h2>
+<p><img alt="FastAPI请求生命周期" src="assets/fastapi-lifecycle.png" /></p>
+<p>对照上图，一个 HTTP 请求依次经过：</p>
+<ol>
+<li><strong>Uvicorn 接收请求</strong>：ASGI 服务器解析 TCP/HTTP，把请求交给应用。</li>
+<li><strong>中间件链</strong>：全局中间件（日志、CORS、计时）按注册顺序包裹请求，类似 Spring 的 Filter 链。</li>
+<li><strong>路由匹配</strong>：根据 HTTP 方法 + 路径找到对应的路由函数，匹配不上返回 404。</li>
+<li><strong>依赖注入</strong>：执行 <code>Depends(...)</code> 声明的依赖（可嵌套），比如查当前用户、拿数据库会话，类似 Spring 的 <code>@Autowired</code> 在请求粒度触发。</li>
+<li><strong>参数解析与 Pydantic 校验</strong>：路径/查询参数转类型，请求体反序列化成模型并校验，失败直接返回 422，<strong>业务代码根本不会执行</strong>。</li>
+<li><strong>业务逻辑</strong>：执行你的路由函数（同步或异步）。</li>
+<li><strong>响应序列化</strong>：返回值按 <code>response_model</code> 过滤后序列化成 JSON，再逆序穿过中间件返回客户端。</li>
+</ol>
+<div class="callout callout-java" role="note"><div class="callout-head"><span class="callout-icon">☕</span><span class="callout-label">Java 对照</span></div><div class="callout-body"><p>和 Spring 对照着记：中间件 ≈ Filter/Interceptor，依赖注入 ≈ <code>@Autowired</code>（但按请求触发），Pydantic 校验 ≈ <code>@Valid</code> + Jackson 反序列化，<code>response_model</code> ≈ VO + Jackson 序列化。一次请求，同一套剧本。</p></div></div>
+<h2 id="3-6-依赖注入-depends-拿当前用户-拿数据库会话">3.6 依赖注入 Depends：拿当前用户、拿数据库会话</h2>
+<p><code>Depends</code> 是 FastAPI 的 DI 容器，对标 Spring 的 <code>@Autowired</code>/<code>@Bean</code>。区别是：Spring 在启动期注入单例 Bean，FastAPI 在<strong>每次请求时</strong>执行依赖函数并注入结果。</p>
+<pre><code class="language-python">from fastapi import FastAPI, Depends, Header, HTTPException
+
+app = FastAPI()
+
+# 依赖函数：解析 token → 当前用户（对照 Spring 的 @Component + 注入）
+def get_current_user(authorization: str = Header(default=&quot;&quot;)) -&gt; dict:
+    if not authorization.startswith(&quot;Bearer &quot;):
+        raise HTTPException(status_code=401, detail=&quot;未登录或 token 格式错误&quot;)
+    # 真实项目里这里去 Redis/数据库查用户
+    return {&quot;user_id&quot;: 1001, &quot;name&quot;: &quot;张三&quot;}
+
+@app.get(&quot;/profile&quot;)
+def profile(user: dict = Depends(get_current_user)):
+    return {&quot;msg&quot;: f&quot;你好，{user['name']}&quot;}
+</code></pre>
+<p>测试：</p>
+<pre><code class="language-bash">curl http://127.0.0.1:8000/profile
+# {&quot;detail&quot;:&quot;未登录或 token 格式错误&quot;}    ← 401
+curl -H &quot;Authorization: Bearer abc123&quot; http://127.0.0.1:8000/profile
+# {&quot;msg&quot;:&quot;你好，张三&quot;}
+</code></pre>
+<p>数据库会话是另一个经典依赖，用 <code>yield</code> 实现"用完归还连接"（对照 try-with-resources）：</p>
+<pre><code class="language-python">def get_db():
+    db = SessionLocal()      # 见 3.9 节的 SQLAlchemy 配置
+    try:
+        yield db             # 请求期间持有会话
+    finally:
+        db.close()           # 响应返回后自动关闭
+
+@app.get(&quot;/records&quot;)
+def list_records(db=Depends(get_db)):
+    ...
+</code></pre>
+<p>依赖还可以<strong>嵌套</strong>：路由依赖 A，A 里再 <code>Depends(B)</code>，形成依赖树，FastAPI 自动按拓扑顺序执行——和 Spring 的 Bean 依赖图一个道理。</p>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>"FastAPI 的依赖注入是怎么实现的？和 Spring 有什么区别？"</strong>
+核心答案：<strong>FastAPI 的 <code>Depends</code> 本质是"声明在函数签名上的回调"——框架在每次请求到来时解析依赖树，先执行依赖函数，再把返回值作为参数注入路由函数</strong>；带 <code>yield</code> 的依赖会被当作上下文管理器，响应返回后执行 <code>yield</code> 之后的清理代码（如关闭数据库会话）。和 Spring 的区别：Spring 是启动期装配的单例 Bean 容器（应用粒度），FastAPI 是请求粒度的函数式注入，更轻量，天然适合做"每个请求一个数据库会话/一次鉴权"这类场景。</p></div></div>
+<h2 id="3-7-异步-async-await-什么时候用-什么时候千万别用">3.7 异步 async/await：什么时候用，什么时候千万别用</h2>
+<p>一句话原理：<strong>事件循环（event loop）在单线程里轮流调度多个协程，一个协程遇到 IO 等待（网络、数据库）就挂起让出 CPU，循环转头去跑别的协程</strong>——用一根线程干出了线程池的吞吐，这就是 FastAPI 高并发的原因。</p>
+<pre><code class="language-python">import asyncio
+from fastapi import FastAPI
+
+app = FastAPI()
+
+# 正确姿势：IO 密集操作（调大模型 API、查库、读文件）用 async + await
+@app.get(&quot;/ask&quot;)
+async def ask_llm():
+    await asyncio.sleep(2)  # 模拟调用大模型 API 耗时 2 秒
+    return {&quot;answer&quot;: &quot;42&quot;}
+    # 这 2 秒内，同一个 worker 可以同时处理几百个其他请求
+
+# 同步路由：FastAPI 会把它丢进线程池执行，不会阻塞事件循环
+@app.get(&quot;/cpu&quot;)
+def cpu_task():
+    return {&quot;result&quot;: sum(i * i for i in range(10_000_000))}
+</code></pre>
+<p>用不用 <code>async def</code> 的判断标准：</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>选择</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调大模型 API / 外部 HTTP</td>
+<td><code>async def</code> + <code>httpx.AsyncClient</code></td>
+<td>IO 等待时让出事件循环</td>
+</tr>
+<tr>
+<td>异步驱动查库（asyncpg 等）</td>
+<td><code>async def</code></td>
+<td>同上</td>
+</tr>
+<tr>
+<td>普通同步库（requests、同步 SQLAlchemy）</td>
+<td><strong>普通 <code>def</code></strong></td>
+<td>FastAPI 自动放线程池，不堵事件循环</td>
+</tr>
+<tr>
+<td>CPU 密集计算（模型推理、数据处理）</td>
+<td><strong>普通 <code>def</code></strong></td>
+<td>def 不会堵事件循环但无加速效果；正确解法是 ProcessPoolExecutor 或拆成独立服务</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>"同步路由和异步路由的区别？什么时候不能用 async？"</strong>（必考）
+核心答案：<strong><code>async def</code> 路由直接在事件循环线程上执行，只有在 <code>await</code> 点才会让出 CPU；普通 <code>def</code> 路由被 FastAPI 自动丢到线程池执行</strong>。所以：如果 <code>async def</code> 函数里写了阻塞代码（<code>time.sleep()</code>、<code>requests.get()</code>、CPU 密集计算），整个事件循环会被卡住，<strong>所有并发请求一起被拖死</strong>——这是 FastAPI 最常见的性能事故。口诀：<strong>async 函数里每一行都必须是非阻塞的，遇到阻塞/重计算就用普通 def 或直接上多进程</strong>。</p></div></div>
+<div class="callout callout-warning" role="note"><div class="callout-head"><span class="callout-icon">⚠️</span><span class="callout-label">注意</span></div><div class="callout-body"><p>CPU 密集型任务（比如本地跑 embedding 模型推理）千万别放进 <code>async def</code>，也别指望线程池（GIL 限制，多线程跑 CPU 计算没有加速）。正确做法是 <code>ProcessPoolExecutor</code> 或拆成独立推理服务，Web 层只负责转发。</p></div></div>
+<h2 id="3-8-中间件与异常处理">3.8 中间件与异常处理</h2>
+<p>中间件 ≈ Spring 的 Filter/拦截器，最常见的用途是计时和日志：</p>
+<pre><code class="language-python">import time
+from fastapi import FastAPI, Request, HTTPException
+from fastapi.responses import JSONResponse
+
+app = FastAPI()
+
+# 计时中间件：每个请求打印耗时
+@app.middleware(&quot;http&quot;)
+async def log_time(request: Request, call_next):
+    start = time.perf_counter()
+    response = await call_next(request)   # 放行给下游（路由）
+    cost = (time.perf_counter() - start) * 1000
+    print(f&quot;{request.method} {request.url.path} 耗时 {cost:.1f}ms&quot;)
+    response.headers[&quot;X-Process-Time&quot;] = f&quot;{cost:.1f}&quot;
+    return response
+</code></pre>
+<p>异常处理分两级，对照 Spring 的 <code>try-catch</code> 和 <code>@ControllerAdvice</code>：</p>
+<pre><code class="language-python"># 局部：业务里主动抛 HTTPException（类似抛 ResponseStatusException）
+@app.get(&quot;/items/{item_id}&quot;)
+def get_item(item_id: int):
+    if item_id not in {1, 2}:
+        raise HTTPException(status_code=404, detail=&quot;记录不存在&quot;)
+    return {&quot;item_id&quot;: item_id}
+
+# 全局：@app.exception_handler 统一兜底（对照 @ControllerAdvice + @ExceptionHandler）
+class BizException(Exception):
+    def __init__(self, code: int, message: str):
+        self.code = code
+        self.message = message
+
+@app.exception_handler(BizException)
+async def biz_exception_handler(request: Request, exc: BizException):
+    return JSONResponse(
+        status_code=200,
+        content={&quot;code&quot;: exc.code, &quot;message&quot;: exc.message, &quot;data&quot;: None},
+    )
+
+@app.get(&quot;/pay&quot;)
+def pay():
+    raise BizException(code=50001, message=&quot;余额不足&quot;)
+</code></pre>
+<p>访问 <code>/pay</code> 输出：</p>
+<pre><code class="language-json">{&quot;code&quot;: 50001, &quot;message&quot;: &quot;余额不足&quot;, &quot;data&quot;: null}
+</code></pre>
+<div class="callout callout-tip" role="note"><div class="callout-head"><span class="callout-icon">💡</span><span class="callout-label">提示</span></div><div class="callout-body"><p>互联网大厂面试常问"你们接口统一响应格式怎么做"。FastAPI 方案：业务异常走自定义 Exception + 全局 handler，校验异常 FastAPI 自动返回 422，正常返回包一层 <code>{"code":0,"data":...}</code>。3.10 节的实战项目就是这么实现的。</p></div></div>
+<h2 id="3-9-数据库对接-sqlalchemy-2-0-sqlite-最小-crud">3.9 数据库对接：SQLAlchemy 2.0 + SQLite 最小 CRUD</h2>
+<p>SQLAlchemy 对标 MyBatis-Plus / JPA。2.0 版本全面拥抱类型注解，写法很现代。先安装：</p>
+<pre><code class="language-bash">pip install sqlalchemy
+</code></pre>
+<p>一段完整可运行的最小 CRUD（存为 <code>db_demo.py</code>）：</p>
+<pre><code class="language-python">from fastapi import FastAPI, Depends, HTTPException
+from pydantic import BaseModel, Field, ConfigDict
+from sqlalchemy import String, create_engine, select
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
+
+# ---------- 1. 引擎与会话（对照 DataSource + SqlSessionFactory） ----------
+engine = create_engine(
+    &quot;sqlite:///./demo.db&quot;,
+    connect_args={&quot;check_same_thread&quot;: False},  # SQLite 专属：允许多线程访问
+)
+SessionLocal = sessionmaker(bind=engine, autoflush=False)
+
+# ---------- 2. ORM 模型（对照 @Entity） ----------
+class Base(DeclarativeBase):
+    pass
+
+class User(Base):
+    __tablename__ = &quot;users&quot;
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    name: Mapped[str] = mapped_column(String(50))
+    age: Mapped[int]
+
+Base.metadata.create_all(engine)  # 自动建表（只建不存在的表，不会修改已有表结构，与 JPA ddl-auto=update 不同）
+
+# ---------- 3. Pydantic 模型（对照 DTO/VO） ----------
+class UserCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=50)
+    age: int = Field(ge=0, le=150)
+
+class UserOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)  # 从 ORM 对象直接转换
+    id: int
+    name: str
+    age: int
+
+# ---------- 4. 会话依赖 ----------
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+# ---------- 5. CRUD 接口 ----------
+app = FastAPI()
+
+@app.post(&quot;/users&quot;, response_model=UserOut)
+def create_user(data: UserCreate, db: Session = Depends(get_db)):
+    user = User(**data.model_dump())     # 校验后的 dict 直接展开成 ORM 对象
+    db.add(user)
+    db.commit()
+    db.refresh(user)                     # 拿回自增 id
+    return user                          # response_model 自动过滤序列化
+
+@app.get(&quot;/users&quot;, response_model=list[UserOut])
+def list_users(db: Session = Depends(get_db)):
+    return db.scalars(select(User)).all()
+
+@app.get(&quot;/users/{user_id}&quot;, response_model=UserOut)
+def get_user(user_id: int, db: Session = Depends(get_db)):
+    user = db.get(User, user_id)
+    if user is None:
+        raise HTTPException(status_code=404, detail=&quot;用户不存在&quot;)
+    return user
+
+@app.put(&quot;/users/{user_id}&quot;, response_model=UserOut)
+def update_user(user_id: int, data: UserCreate, db: Session = Depends(get_db)):
+    user = db.get(User, user_id)
+    if user is None:
+        raise HTTPException(status_code=404, detail=&quot;用户不存在&quot;)
+    for key, value in data.model_dump().items():
+        setattr(user, key, value)        # 逐字段更新
+    db.commit()
+    db.refresh(user)
+    return user
+
+@app.delete(&quot;/users/{user_id}&quot;)
+def delete_user(user_id: int, db: Session = Depends(get_db)):
+    user = db.get(User, user_id)
+    if user is None:
+        raise HTTPException(status_code=404, detail=&quot;用户不存在&quot;)
+    db.delete(user)
+    db.commit()
+    return {&quot;msg&quot;: &quot;删除成功&quot;}
+</code></pre>
+<p>启动 <code>uvicorn db_demo:app --reload</code>，在 <code>/docs</code> 里点几下就完成增删改查，数据落在当前目录的 <code>demo.db</code> 文件里。</p>
+<div class="callout callout-java" role="note"><div class="callout-head"><span class="callout-icon">☕</span><span class="callout-label">Java 对照</span></div><div class="callout-body"><p>对照记：<code>Mapped[int] = mapped_column(...)</code> ≈ <code>@Column</code> 字段声明；<code>db.scalars(select(User)).all()</code> ≈ <code>userMapper.selectList(null)</code>；<code>db.commit()</code> 前所有修改都在事务里。换 MySQL 只需把连接串改成 <code>mysql+pymysql://user:pwd@host/db</code>，并安装对应驱动（如 <code>pip install pymysql</code>）。</p></div></div>
+<h2 id="3-10-完整实战-ai-对话记录管理-api">3.10 完整实战：AI 对话记录管理 API</h2>
+<p>把前面所有知识点串起来，做一个面试可以直接聊的项目：<strong>AI 对话记录管理系统</strong>——记录用户与大模型的问答，提供增删改查 + 分页 + 统一响应格式。目录结构如下：</p>
+<pre><code class="language-text">chat_api/
+├── database.py    # 引擎、会话、Base（数据库基础设施）
+├── models.py      # SQLAlchemy ORM 模型（Entity 层）
+├── schemas.py     # Pydantic 模型（DTO/VO 层）
+└── main.py        # 路由、依赖、异常处理、应用入口
+</code></pre>
+<p><strong>database.py</strong></p>
+<pre><code class="language-python">from sqlalchemy import create_engine
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
+
+# SQLite 文件库，开箱即用；换 MySQL 只改这一行连接串，并安装对应驱动（如 pip install pymysql）
+engine = create_engine(
+    &quot;sqlite:///./chat.db&quot;,
+    connect_args={&quot;check_same_thread&quot;: False},
+)
+SessionLocal = sessionmaker(bind=engine, autoflush=False)
+
+class Base(DeclarativeBase):
+    &quot;&quot;&quot;所有 ORM 模型的基类&quot;&quot;&quot;
+    pass
+
+def get_db():
+    &quot;&quot;&quot;数据库会话依赖：请求结束自动关闭（对照 try-with-resources）&quot;&quot;&quot;
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+</code></pre>
+<p><strong>models.py</strong></p>
+<pre><code class="language-python">from datetime import datetime
+
+from sqlalchemy import DateTime, String, Text, func
+from sqlalchemy.orm import Mapped, mapped_column
+
+from database import Base
+
+class ChatRecord(Base):
+    &quot;&quot;&quot;对话记录表（对照 @Entity）&quot;&quot;&quot;
+    __tablename__ = &quot;chat_records&quot;
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    question: Mapped[str] = mapped_column(String(500))          # 用户提问
+    answer: Mapped[str] = mapped_column(Text)                   # 模型回答
+    model: Mapped[str] = mapped_column(String(50))              # 使用的模型名
+    tokens: Mapped[int] = mapped_column(default=0)              # 消耗 token 数
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime, server_default=func.now()                     # 创建时间，数据库生成
+    )
+</code></pre>
+<p><strong>schemas.py</strong></p>
+<pre><code class="language-python">from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict, Field
+
+# ---------- 入参 ----------
+class ChatRecordCreate(BaseModel):
+    question: str = Field(min_length=1, max_length=500, description=&quot;用户提问&quot;)
+    answer: str = Field(min_length=1, description=&quot;模型回答&quot;)
+    model: str = Field(default=&quot;deepseek-chat&quot;, max_length=50)
+    tokens: int = Field(default=0, ge=0)
+
+class ChatRecordUpdate(BaseModel):
+    # 更新场景允许只改部分字段，所以全部可选
+    question: str | None = Field(default=None, min_length=1, max_length=500)
+    answer: str | None = Field(default=None, min_length=1)
+    model: str | None = Field(default=None, max_length=50)
+
+# ---------- 出参 ----------
+class ChatRecordOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)  # 支持从 ORM 对象转换
+    id: int
+    question: str
+    answer: str
+    model: str
+    tokens: int
+    created_at: datetime
+
+# ---------- 统一响应格式（对照 R&lt;T&gt; / Result&lt;T&gt;） ----------
+# 本书用 ok() 辅助函数返回 dict 简化示例；生产项目可用 response_model=ApiResponse[...] 获得更强类型约束
+class ApiResponse(BaseModel):
+    code: int = 0                # 0 表示成功，非 0 为业务错误码
+    message: str = &quot;success&quot;
+    data: object = None
+
+def ok(data) -&gt; dict:
+    &quot;&quot;&quot;快捷包装：正常返回统一格式&quot;&quot;&quot;
+    return {&quot;code&quot;: 0, &quot;message&quot;: &quot;success&quot;, &quot;data&quot;: data}
+</code></pre>
+<p><strong>main.py</strong></p>
+<pre><code class="language-python">from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from database import Base, engine, get_db
+from models import ChatRecord
+from schemas import ChatRecordCreate, ChatRecordOut, ChatRecordUpdate, ok
+
+app = FastAPI(title=&quot;AI对话记录管理API&quot;, version=&quot;1.0.0&quot;)
+Base.metadata.create_all(engine)  # 启动时自动建表
+
+# ---------- 全局异常处理（对照 @ControllerAdvice） ----------
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request: Request, exc: HTTPException):
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={&quot;code&quot;: exc.status_code, &quot;message&quot;: exc.detail, &quot;data&quot;: None},
+    )
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError):
+    # 把 Pydantic 的 422 错误也包装成统一格式
+    first = exc.errors()[0]
+    msg = f&quot;参数 {'.'.join(str(x) for x in first['loc'])} 校验失败：{first['msg']}&quot;
+    return JSONResponse(
+        status_code=422,
+        content={&quot;code&quot;: 422, &quot;message&quot;: msg, &quot;data&quot;: None},
+    )
+
+# ---------- 五个 CRUD 接口 ----------
+@app.post(&quot;/records&quot;, summary=&quot;新增对话记录&quot;)
+def create_record(data: ChatRecordCreate, db: Session = Depends(get_db)):
+    record = ChatRecord(**data.model_dump())
+    db.add(record)
+    db.commit()
+    db.refresh(record)
+    return ok(ChatRecordOut.model_validate(record).model_dump())
+
+@app.get(&quot;/records&quot;, summary=&quot;分页查询对话记录&quot;)
+def list_records(
+    page: int = Query(default=1, ge=1, description=&quot;页码，从1开始&quot;),
+    size: int = Query(default=10, ge=1, le=100, description=&quot;每页条数&quot;),
+    keyword: str = Query(default=&quot;&quot;, max_length=50, description=&quot;按提问内容模糊搜索&quot;),
+    db: Session = Depends(get_db),
+):
+    stmt = select(ChatRecord).order_by(ChatRecord.id.desc())
+    count_stmt = select(func.count()).select_from(ChatRecord)
+    if keyword:
+        stmt = stmt.where(ChatRecord.question.contains(keyword))
+        count_stmt = count_stmt.where(ChatRecord.question.contains(keyword))
+    total = db.scalar(count_stmt)
+    rows = db.scalars(stmt.offset((page - 1) * size).limit(size)).all()
+    items = [ChatRecordOut.model_validate(r).model_dump() for r in rows]
+    return ok({&quot;total&quot;: total, &quot;page&quot;: page, &quot;size&quot;: size, &quot;items&quot;: items})
+
+@app.get(&quot;/records/{record_id}&quot;, summary=&quot;查询单条记录&quot;)
+def get_record(record_id: int, db: Session = Depends(get_db)):
+    record = db.get(ChatRecord, record_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail=&quot;记录不存在&quot;)
+    return ok(ChatRecordOut.model_validate(record).model_dump())
+
+@app.put(&quot;/records/{record_id}&quot;, summary=&quot;更新对话记录&quot;)
+def update_record(
+    record_id: int, data: ChatRecordUpdate, db: Session = Depends(get_db)
+):
+    record = db.get(ChatRecord, record_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail=&quot;记录不存在&quot;)
+    # exclude_unset=True：只更新请求里显式传入的字段
+    for key, value in data.model_dump(exclude_unset=True).items():
+        setattr(record, key, value)
+    db.commit()
+    db.refresh(record)
+    return ok(ChatRecordOut.model_validate(record).model_dump())
+
+@app.delete(&quot;/records/{record_id}&quot;, summary=&quot;删除对话记录&quot;)
+def delete_record(record_id: int, db: Session = Depends(get_db)):
+    record = db.get(ChatRecord, record_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail=&quot;记录不存在&quot;)
+    db.delete(record)
+    db.commit()
+    return ok(None)
+</code></pre>
+<p>运行：</p>
+<pre><code class="language-bash">cd chat_api
+uvicorn main:app --reload
+</code></pre>
+<p>测试一把（分页 + 校验 + 统一响应格式全部生效）：</p>
+<pre><code class="language-bash">curl -X POST http://127.0.0.1:8000/records -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;question&quot;:&quot;什么是RAG&quot;,&quot;answer&quot;:&quot;检索增强生成&quot;,&quot;tokens&quot;:120}'
+# {&quot;code&quot;:0,&quot;message&quot;:&quot;success&quot;,&quot;data&quot;:{&quot;id&quot;:1,&quot;question&quot;:&quot;什么是RAG&quot;,...}}
+
+curl &quot;http://127.0.0.1:8000/records?page=1&amp;size=10&amp;keyword=RAG&quot;
+# {&quot;code&quot;:0,...,&quot;data&quot;:{&quot;total&quot;:1,&quot;page&quot;:1,&quot;size&quot;:10,&quot;items&quot;:[...]}}
+
+curl -X POST http://127.0.0.1:8000/records -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;question&quot;:&quot;&quot;,&quot;answer&quot;:&quot;x&quot;}'
+# {&quot;code&quot;:422,&quot;message&quot;:&quot;参数 body.question 校验失败：...&quot;,&quot;data&quot;:null}
+</code></pre>
+<p>这个项目就是面试时的标准答案素材：<strong>分层清晰（Entity/DTO/路由分离）、参数全校验、分页、统一响应、全局异常处理</strong>。把它扩成"创建记录时异步调用真实大模型 API"，就是一个完整的 AI 后端项目。</p>
+<h2 id="3-11-部署一句话">3.11 部署一句话</h2>
+<p>开发用 <code>uvicorn main:app --reload</code>；生产环境去掉 <code>--reload</code>，用 <code>uvicorn main:app --workers 4</code> 起多进程（worker 数一般取 CPU 核数），或打包成 Docker 镜像（<code>FROM python:3.12-slim</code> + <code>pip install -r requirements.txt</code> + <code>CMD ["uvicorn","main:app","--host","0.0.0.0","--workers","4"]</code>），前面再挂一层 Nginx 做反向代理——思路和 Spring Boot 打 jar + Nginx 完全一致。</p>
+<p><img alt="FastAPI思维导图" src="assets/mindmap-ch3.png" /></p>
+<h2 id="本章小结">本章小结</h2>
+<ol>
+<li>FastAPI = Python 界的 Spring Boot：异步原生、文档自动、类型安全，是 AI 岗位 Web 框架的事实标准。</li>
+<li>路由三要素：路径参数写进路径字符串、查询参数靠简单类型默认值、请求体用 Pydantic 模型，全靠类型注解自动推断。</li>
+<li>Pydantic v2 是校验与序列化核心：记死 <code>model_dump()</code>（不是 <code>.dict()</code>）、<code>ConfigDict(from_attributes=True)</code>（不是 <code>class Config</code>）、<code>response_model</code> 自动过滤响应字段。</li>
+<li><code>Depends</code> 是请求粒度的依赖注入，经典用法是"取当前用户"和"取数据库会话（yield 自动关闭）"。</li>
+<li>异步铁律：IO 密集用 <code>async def</code> + 异步库，同步库/CPU 密集用普通 <code>def</code>；async 函数里写阻塞代码会卡死整个事件循环。</li>
+<li>工程化标配：<code>@app.exception_handler</code> 全局异常（对照 <code>@ControllerAdvice</code>）、统一响应格式 <code>{"code","message","data"}</code>、SQLAlchemy 2.0 分层（models / schemas / database / main）。</li>
+</ol>
+<h2 id="速问速答">速问速答</h2>
+<ol>
+<li><strong>FastAPI 为什么快？</strong> 基于 ASGI 的异步事件循环 + Starlette/Uvicorn 高性能实现 + Pydantic v2 的 Rust 校验内核，IO 密集场景单进程可支撑上万并发。</li>
+<li><strong>同步路由和异步路由的区别？</strong> <code>async def</code> 在事件循环线程执行、靠 <code>await</code> 让出 CPU；普通 <code>def</code> 被自动放进线程池执行，不阻塞事件循环。</li>
+<li><strong>什么时候不能用 async def？</strong> 函数体内有阻塞调用（<code>requests</code>、<code>time.sleep</code>）或 CPU 密集计算时——会卡死事件循环，拖垮所有并发请求。</li>
+<li><strong>Pydantic v2 相对 v1 最大的变化？</strong> 底层换成 Rust 写的 pydantic-core（快 5~10 倍），API 上 <code>.dict()</code>→<code>model_dump()</code>、<code>class Config</code>→<code>ConfigDict</code>。</li>
+<li><strong>FastAPI 怎么做参数校验？</strong> 靠类型注解 + Pydantic <code>Field(gt=0, max_length=...)</code> 声明式校验，失败自动返回 422，业务代码零校验逻辑。</li>
+<li><strong>Depends 和 Spring 的 @Autowired 有什么区别？</strong> <code>@Autowired</code> 启动期注入单例 Bean，<code>Depends</code> 是每次请求时执行依赖函数、按请求粒度注入，支持 yield 做资源清理。</li>
+<li><strong>response_model 有什么用？</strong> 声明响应结构，自动过滤返回值中多余字段（如密码哈希）并完成序列化，同时驱动 Swagger 文档的响应示例。</li>
+<li><strong>FastAPI 全局异常处理怎么做？</strong> 用 <code>@app.exception_handler(异常类型)</code> 注册处理器返回统一 JSON，对应 Spring 的 <code>@ControllerAdvice</code> + <code>@ExceptionHandler</code>。</li>
+</ol>
+
+<hr>
+
+<h1 class="chapter-h1" id="chapter-4">第4章 大模型 API 对接实战</h1>
+<p><img alt="AI应用架构" src="assets/llm-app-arch.png" /></p>
+<p>上一章我们学会了用 FastAPI 写 Web 接口，这一章把"调用大模型"这件事彻底打通。你会发现：所谓"AI 应用开发"，80% 的日常就是<strong>调 API、拼 messages、处理流式响应、控制 token 成本</strong>。本章全部代码基于 <code>openai&gt;=1.0</code> 新版 SDK（Python 3.10+），这是目前国内大模型应用面试的"通用语言"。</p>
+<h2 id="4-1-openai-兼容协议-一套代码通吃国内主流大模型">4.1 OpenAI 兼容协议：一套代码通吃国内主流大模型</h2>
+<p>Java 里对接不同厂商的支付渠道，会抽象出一个统一接口；大模型领域的事实标准接口就是 <strong>OpenAI 的 Chat Completions API</strong>。国内主流厂商（DeepSeek、Moonshot Kimi、阿里通义、智谱 GLM）都提供"OpenAI 兼容模式"——你只需安装一个 <code>openai</code> SDK，换三个配置项就能切换厂商：</p>
+<table>
+<thead>
+<tr>
+<th>要素</th>
+<th>说明</th>
+<th>类比 Java</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base_url</code></td>
+<td>厂商的 API 网关地址</td>
+<td>数据源 URL</td>
+</tr>
+<tr>
+<td><code>api_key</code></td>
+<td>鉴权密钥</td>
+<td>数据库密码</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>模型名称，如 <code>deepseek-chat</code></td>
+<td>驱动名</td>
+</tr>
+</tbody>
+</table>
+<p>各厂商 OpenAI 兼容模式的 base_url 对照（<strong>以各厂商官方文档为准</strong>，下表为官方公开的标准地址格式）：</p>
+<table>
+<thead>
+<tr>
+<th>厂商</th>
+<th>base_url</th>
+<th>常用模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek</td>
+<td><code>https://api.deepseek.com</code></td>
+<td><code>deepseek-chat</code>、<code>deepseek-reasoner</code></td>
+</tr>
+<tr>
+<td>Moonshot（Kimi）</td>
+<td><code>https://api.moonshot.cn/v1</code></td>
+<td><code>moonshot-v1-8k</code> 等</td>
+</tr>
+<tr>
+<td>阿里 DashScope（兼容模式）</td>
+<td><code>https://dashscope.aliyuncs.com/compatible-mode/v1</code></td>
+<td><code>qwen-plus</code> 等</td>
+</tr>
+<tr>
+<td>智谱 AI</td>
+<td><code>https://open.bigmodel.cn/api/paas/v4/</code></td>
+<td><code>glm-4</code> 系列</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-tip" role="note"><div class="callout-head"><span class="callout-icon">💡</span><span class="callout-label">提示</span></div><div class="callout-body"><p>同一份业务代码 + 不同的 <code>base_url</code> / <code>api_key</code> / <code>model</code>，就能在多个模型间切换。面试时说"我用 OpenAI 兼容协议做多模型接入，上层业务无感知"，是一个加分点。</p></div></div>
+<div class="callout callout-java" role="note"><div class="callout-head"><span class="callout-icon">☕</span><span class="callout-label">Java 对照</span></div><div class="callout-body"><p>这套设计很像 JDBC：JDBC 定义统一接口，MySQL/Oracle/PostgreSQL 各自实现驱动，业务代码只换连接串和驱动名。OpenAI 兼容协议就是大模型领域的"JDBC 接口"，各厂商的兼容模式端点则是各自的"驱动"。你在 Java 里养成的"面向接口编程"直觉，在这里直接复用。</p></div></div>
+<p>实际项目里常见的做法是进一步封装：把三要素写进配置中心，不同环境（测试用便宜模型、生产用旗舰模型）注入不同配置；再在上层包一个 <code>LLMClient</code> 门面类，屏蔽重试、限流、降级逻辑。这样哪天要"从 A 模型换成 B 模型"，改的是配置而不是代码——这正是面试官想听到的工程化思维。</p>
+<h2 id="4-2-环境准备与-api-key-管理">4.2 环境准备与 API Key 管理</h2>
+<pre><code class="language-bash">pip install openai python-dotenv
+</code></pre>
+<p>密钥管理是新手最容易翻车的地方。正确做法：<strong>密钥放环境变量或 <code>.env</code> 文件，绝不写进代码</strong>。</p>
+<pre><code class="language-bash"># .env 文件（记得加入 .gitignore！）
+DEEPSEEK_API_KEY=sk-xxxxxxxxxxxxxxxx
+</code></pre>
+<pre><code class="language-python">import os
+from dotenv import load_dotenv
+from openai import OpenAI
+
+load_dotenv()  # 从 .env 文件加载环境变量
+
+client = OpenAI(
+    api_key=os.environ[&quot;DEEPSEEK_API_KEY&quot;],   # 从环境变量读，不硬编码
+    base_url=&quot;https://api.deepseek.com&quot;,       # 换厂商只改这里
+)
+</code></pre>
+<div class="callout callout-warning" role="note"><div class="callout-head"><span class="callout-icon">⚠️</span><span class="callout-label">注意</span></div><div class="callout-body"><p><strong>密钥绝不硬编码、绝不提交到 Git！</strong> 密钥一旦推到公开仓库，几分钟内就会被爬虫扫走盗刷。真实事故屡见不鲜。提交前检查：<code>.env</code> 在 <code>.gitignore</code> 中，代码里只出现 <code>os.environ["XXX_API_KEY"]</code>。</p></div></div>
+<div class="callout callout-java" role="note"><div class="callout-head"><span class="callout-icon">☕</span><span class="callout-label">Java 对照</span></div><div class="callout-body"><p>相当于 Java 的 <code>System.getenv()</code> + dotenv 库，和 Spring Boot 把密码写在 <code>application.yml</code> 再用 <code>${ENV}</code> 引用是同一套思路。</p></div></div>
+<h2 id="4-3-最小调用示例与响应结构">4.3 最小调用示例与响应结构</h2>
+<pre><code class="language-python">resp = client.chat.completions.create(
+    model=&quot;deepseek-chat&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;你是一个简洁的助手&quot;},
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;用一句话解释什么是递归&quot;},
+    ],
+)
+print(resp.choices[0].message.content)
+# 输出示例：递归是函数在执行过程中调用自身、通过基准情形逐层返回结果的一种编程技巧。
+</code></pre>
+<p>响应对象的关键字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>resp.choices</code></td>
+<td>候选回复列表，通常取 <code>[0]</code></td>
+</tr>
+<tr>
+<td><code>choices[0].message</code></td>
+<td>模型生成的消息对象，含 <code>role</code> 和 <code>content</code></td>
+</tr>
+<tr>
+<td><code>choices[0].finish_reason</code></td>
+<td>结束原因：<code>stop</code>（正常）/<code>length</code>（被 max_tokens 截断）/<code>tool_calls</code></td>
+</tr>
+<tr>
+<td><code>resp.usage</code></td>
+<td>token 用量：<code>prompt_tokens</code>、<code>completion_tokens</code>、<code>total_tokens</code></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-tip" role="note"><div class="callout-head"><span class="callout-icon">💡</span><span class="callout-label">提示</span></div><div class="callout-body"><p>看到 <code>finish_reason="length"</code> 要警觉：回答是被截断的，不是模型说完了。</p></div></div>
+<h2 id="4-4-messages-三种角色详解">4.4 messages 三种角色详解</h2>
+<p><code>messages</code> 是一个列表，相当于发给模型的"完整聊天记录 + 行为设定"：</p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>作用</th>
+<th>类比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>system</code></td>
+<td>人设与规则："你是 Java 专家""只输出 JSON"</td>
+<td>全局配置/拦截器</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>用户输入</td>
+<td>Controller 收到的请求体</td>
+</tr>
+<tr>
+<td><code>assistant</code></td>
+<td>模型历史回复</td>
+<td>之前的响应记录</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;你是资深后端工程师，回答犀利简短&quot;},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Redis 能当消息队列用吗？&quot;},
+    {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;能用但有限，List 可做简单队列，Stream 才完整。&quot;},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;那和 Kafka 比呢？&quot;},  # 模型能看懂&quot;那&quot;指代上面的上下文
+]
+</code></pre>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>system / user / assistant 三种角色的区别？</strong> <strong>system 是全局人设与约束，优先级最高，放在 messages 最前面；user 是用户输入；assistant 是模型自己的历史回复，多轮对话时必须把 assistant 的历史回答一并回传，模型才能记住上下文。</strong> 追问常考：system 提示词会被用户看到吗？——会，用户可通过"提示词注入"诱导模型复述，所以敏感信息不要放 system。</p></div></div>
+<h2 id="4-5-核心参数-temperature-top_p-max_tokens-seed">4.5 核心参数：temperature、top_p、max_tokens、seed</h2>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>含义</th>
+<th>调参建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>temperature</code></td>
+<td>采样温度，控制随机性，通常 0~2（范围以各厂商文档为准，如智谱 GLM 为 0~1）</td>
+<td>0：确定性输出（抽取、分类、代码）；0.7：日常对话默认值；&gt;1：创意写作</td>
+</tr>
+<tr>
+<td><code>top_p</code></td>
+<td>核采样：只在累计概率前 p 的词里挑</td>
+<td>与 temperature <strong>二选一调</strong>，别同时动</td>
+</tr>
+<tr>
+<td><code>max_tokens</code></td>
+<td>限制<strong>生成</strong>的最大 token 数</td>
+<td>控制成本 + 防止废话；被截断时 <code>finish_reason="length"</code></td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>随机种子</td>
+<td>传固定值可让输出尽量可复现（评测、写测试用例时有用）</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">resp = client.chat.completions.create(
+    model=&quot;deepseek-chat&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;生成一个 6 位数字验证码&quot;}],
+    temperature=0,       # 确定性场景
+    max_tokens=16,
+    seed=42,
+)
+</code></pre>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>temperature 是什么、必考题。</strong> <strong>temperature 控制采样的随机性：temperature=0 时模型每次都选概率最高的词，输出基本确定，适合结构化抽取、分类、代码生成；temperature 越高（如 1.5+）采样越发散，适合创意写作，但更容易胡编。</strong> 追问"温度和幻觉的关系"：温度越高，低概率的错误词越容易被采到，幻觉概率上升；事实性任务建议低温 + 给参考材料。</p></div></div>
+<h2 id="4-6-多轮对话-自己维护-messages-列表">4.6 多轮对话：自己维护 messages 列表</h2>
+<p><strong>大模型 API 是无状态的</strong>——每次请求都是全新的，模型不会记住你上一句说了什么。实现"多轮对话"靠的是：<strong>把历史消息全部带上</strong>。</p>
+<pre><code class="language-python">from openai import OpenAI
+import os
+
+client = OpenAI(api_key=os.environ[&quot;DEEPSEEK_API_KEY&quot;],
+                base_url=&quot;https://api.deepseek.com&quot;)
+
+# 对话历史，像 Java 里放在会话作用域的 List&lt;Message&gt;
+history = [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;你是简洁的助手&quot;}]
+
+def chat(user_input: str) -&gt; str:
+    history.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: user_input})
+    resp = client.chat.completions.create(model=&quot;deepseek-chat&quot;, messages=history)
+    reply = resp.choices[0].message.content
+    history.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: reply})  # 关键：把回复也存回历史
+    return reply
+
+print(chat(&quot;我叫张三&quot;))      # 输出示例：你好张三，有什么可以帮你？
+print(chat(&quot;我刚才说我叫什么？&quot;))  # 输出示例：你说你叫张三。← 因为历史里有第一条记录
+</code></pre>
+<div class="callout callout-warning" role="note"><div class="callout-head"><span class="callout-icon">⚠️</span><span class="callout-label">注意</span></div><div class="callout-body"><p>历史越攒越长，token 费用线性上涨，还会撑爆上下文窗口。生产环境要做<strong>滑动窗口</strong>（只保留最近 N 轮）或<strong>摘要压缩</strong>（用模型把老历史浓缩成一段）。</p></div></div>
+<h2 id="4-7-流式输出-stream-true">4.7 流式输出：stream=True</h2>
+<p>默认模式是"憋完一整段才返回"，长回答要等好几秒。加上 <code>stream=True</code>，服务端通过 <strong>SSE（Server-Sent Events，HTTP 长连接逐条推数据）</strong> 把 token 一块块推回来，前端就有"打字机"效果：</p>
+<pre><code class="language-python">stream = client.chat.completions.create(
+    model=&quot;deepseek-chat&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;讲个 50 字的冷笑话&quot;}],
+    stream=True,   # 返回的是迭代器而非完整响应
+)
+for chunk in stream:                       # 每块是一个增量
+    delta = chunk.choices[0].delta.content  # 注意是 delta 不是 message
+    if delta:
+        print(delta, end=&quot;&quot;, flush=True)    # 逐块打印，不换行
+# 输出示例（逐字蹦出）：面试官问我为什么迟到，我说我在给简历做压力测试……
+</code></pre>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>为什么聊天产品都用流式输出？</strong> <strong>一是体验：首 token 几百毫秒就能看到内容，不用等全部生成完，感知延迟大幅降低；二是技术：模型本来就是逐 token 生成的，流式只是"边生成边吐"，总耗时不变但用户不焦虑。</strong> 追问实现原理：服务端基于 SSE/WebSocket 推送增量 chunk，客户端拼接 <code>delta.content</code>。</p></div></div>
+<h2 id="4-8-function-calling-让模型调用你的函数">4.8 Function Calling：让模型调用你的函数</h2>
+<p>Function Calling（工具调用）是让大模型"长出双手"的机制。<strong>准备函数 + 四步调用流程</strong>：本地准备真实函数和 tools schema → 模型返回 tool_calls（只给函数名和参数，不执行）→ 你本地执行函数 → 把结果回传模型生成最终回复。</p>
+<pre><code class="language-python">import json, os
+from openai import OpenAI
+
+client = OpenAI(api_key=os.environ[&quot;DEEPSEEK_API_KEY&quot;],
+                base_url=&quot;https://api.deepseek.com&quot;)
+
+# 1. 本地真实函数（假实现，生产里换成真实的 HTTP 调用）
+def get_weather(city: str) -&gt; dict:
+    return {&quot;city&quot;: city, &quot;temp&quot;: 26, &quot;weather&quot;: &quot;晴&quot;}
+
+# 2. tools schema：用 JSON Schema 描述函数签名
+tools = [{
+    &quot;type&quot;: &quot;function&quot;,
+    &quot;function&quot;: {
+        &quot;name&quot;: &quot;get_weather&quot;,
+        &quot;description&quot;: &quot;查询指定城市的实时天气&quot;,
+        &quot;parameters&quot;: {
+            &quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {&quot;city&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;城市名，如北京&quot;}},
+            &quot;required&quot;: [&quot;city&quot;],
+        },
+    },
+}]
+
+messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;北京今天天气怎么样？&quot;}]
+
+# 3. 第一次调用：模型决定要不要用工具
+resp = client.chat.completions.create(model=&quot;deepseek-chat&quot;, messages=messages, tools=tools)
+msg = resp.choices[0].message
+
+if msg.tool_calls:                        # 模型说&quot;请帮我调 get_weather&quot;
+    messages.append(msg)                  # 把模型的工具调用请求存进历史
+    for call in msg.tool_calls:
+        args = json.loads(call.function.arguments)   # 模型给的参数是 JSON 字符串
+        result = get_weather(**args)                 # 本地真正执行
+        # 4. 把执行结果以 tool 角色回传
+        messages.append({
+            &quot;role&quot;: &quot;tool&quot;,
+            &quot;tool_call_id&quot;: call.id,
+            &quot;content&quot;: json.dumps(result, ensure_ascii=False),
+        })
+    # 5. 第二次调用：模型基于工具结果生成自然语言回复
+    final = client.chat.completions.create(model=&quot;deepseek-chat&quot;, messages=messages)
+    print(final.choices[0].message.content)
+    # 输出示例：北京今天晴，气温 26℃，适合出门。
+</code></pre>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>Function Calling 的原理，必考。</strong> <strong>核心一句话：模型本身不会执行任何函数，它只负责"看懂用户意图 → 输出结构化的函数名和参数（tool_calls）"，真正执行函数的是你的代码，执行结果再以 role=tool 的消息回传给模型，模型据此组织最终回答。</strong> 所以要发起<strong>两次</strong> API 请求。追问用途：查数据库、调内部接口、下单、发邮件——一切需要"真实世界数据/动作"的场景。这就是 Agent 的地基。</p></div></div>
+<h2 id="4-9-tokens-与成本">4.9 tokens 与成本</h2>
+<ul>
+<li><strong>token 是什么</strong>：模型处理文本的最小单位，是"词片段"而非字或词。经验值：<strong>1 个汉字 ≈ 1~2 个 token，1 个英文单词 ≈ 1~1.3 个 token</strong>。</li>
+<li><strong>上下文窗口</strong>：模型单次能看到的总 token 上限（输入 + 历史 + 输出），如 64K、128K。超了就报 <code>context_length_exceeded</code>。</li>
+<li><strong>成本计算</strong>：厂商按 token 计费，输入/输出单价不同（输出通常更贵）。每次响应的 <code>usage</code> 字段就是你的账单明细：</li>
+</ul>
+<pre><code class="language-python">resp = client.chat.completions.create(model=&quot;deepseek-chat&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;你好&quot;}])
+u = resp.usage
+print(f&quot;输入 {u.prompt_tokens} tokens，输出 {u.completion_tokens} tokens&quot;)
+# 输出示例：输入 9 tokens，输出 11 tokens
+# 成本估算：prompt_tokens × 输入单价 + completion_tokens × 输出单价
+</code></pre>
+<div class="callout callout-tip" role="note"><div class="callout-head"><span class="callout-icon">💡</span><span class="callout-label">提示</span></div><div class="callout-body"><p>省钱三板斧：压缩 system prompt、裁剪多轮历史、给 max_tokens 设上限。监控 usage 是做成本治理的第一步。</p></div></div>
+<h2 id="4-10-实战-fastapi-包装一个-sse-流式-chat-接口">4.10 实战：FastAPI 包装一个 SSE 流式 /chat 接口</h2>
+<p>把第 3 章的 FastAPI 和本章的流式调用合体——这是"AI 应用后端"的最小骨架：</p>
+<pre><code class="language-python">import json, os
+from fastapi import FastAPI
+from pydantic import BaseModel
+from fastapi.responses import StreamingResponse
+from openai import OpenAI
+
+app = FastAPI()
+client = OpenAI(api_key=os.environ[&quot;DEEPSEEK_API_KEY&quot;],
+                base_url=&quot;https://api.deepseek.com&quot;)
+
+class ChatReq(BaseModel):
+    message: str
+    history: list[dict] = []          # 前端回传历史，保持无状态
+
+@app.post(&quot;/chat&quot;)
+def chat(req: ChatReq):
+    messages = [{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;你是简洁的助手&quot;},
+                *req.history,
+                {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: req.message}]
+
+    def generate():                   # 生成器：边收边推
+        stream = client.chat.completions.create(
+            model=&quot;deepseek-chat&quot;, messages=messages, stream=True)
+        for chunk in stream:
+            delta = chunk.choices[0].delta.content
+            if delta:
+                yield f&quot;data: {json.dumps(delta, ensure_ascii=False)}\n\n&quot;  # JSON 编码转义换行，前端 JSON.parse 还原
+        yield &quot;data: [DONE]\n\n&quot;
+
+    return StreamingResponse(generate(), media_type=&quot;text/event-stream&quot;)
+</code></pre>
+<pre><code class="language-bash">uvicorn main:app --reload
+# 测试：curl -N -X POST http://127.0.0.1:8000/chat \
+#   -H &quot;Content-Type: application/json&quot; -d '{&quot;message&quot;:&quot;你好&quot;}'
+# 输出示例（逐块推送）：data: 你  data: 好！  data: 有什么  … data: [DONE]
+</code></pre>
+<div class="callout callout-tip" role="note"><div class="callout-head"><span class="callout-icon">💡</span><span class="callout-label">提示</span></div><div class="callout-body"><p><code>StreamingResponse</code> + 生成器是 FastAPI 做 SSE 的标准姿势。前端用 <code>fetch</code> + <code>ReadableStream</code> 流式读取（POST 场景）；若接口改为 GET 也可用浏览器原生 <code>EventSource</code>。<code>yield f"data: {...}\n\n"</code> 是 SSE 的固定报文格式。</p></div></div>
+<h2 id="4-11-常见报错速查表">4.11 常见报错速查表</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>401 Unauthorized</code></td>
+<td>api_key 错误/过期，或厂商间 key 混用</td>
+<td>检查环境变量是否生效、key 与 base_url 是否属于同一厂商</td>
+</tr>
+<tr>
+<td><code>429 Rate Limit</code></td>
+<td>触发限流（QPS 超限）</td>
+<td>指数退避重试、降并发</td>
+</tr>
+<tr>
+<td><code>402 Insufficient Balance</code></td>
+<td>账户余额耗尽</td>
+<td>充值后再调用，重试无意义</td>
+</tr>
+<tr>
+<td>超时 / <code>APITimeoutError</code></td>
+<td>网络问题或生成太长</td>
+<td>设 <code>timeout=</code>、开流式降低首字延迟、重试</td>
+</tr>
+<tr>
+<td><code>context_length_exceeded</code></td>
+<td>输入+历史+输出超出上下文窗口</td>
+<td>裁剪历史（滑动窗口/摘要）、换长上下文模型</td>
+</tr>
+<tr>
+<td><code>finish_reason="length"</code></td>
+<td>被 max_tokens 截断</td>
+<td>调大 max_tokens 或让模型"继续"</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">from openai import OpenAI, RateLimitError, APITimeoutError
+import time
+
+def create_with_retry(client, **kwargs):
+    for i in range(3):
+        try:
+            return client.chat.completions.create(timeout=30, **kwargs)
+        except (RateLimitError, APITimeoutError):
+            time.sleep(2 ** i)     # 指数退避：1s → 2s → 4s
+    raise RuntimeError(&quot;重试 3 次仍失败&quot;)
+</code></pre>
+<h2 id="本章小结">本章小结</h2>
+<ul>
+<li>OpenAI 兼容协议是事实标准：一个 SDK，<code>base_url</code> + <code>api_key</code> + <code>model</code> 三要素即可切换 DeepSeek / Kimi / 通义 / 智谱。</li>
+<li>密钥走环境变量（dotenv），绝不硬编码提交。</li>
+<li>大模型 API 无状态，多轮对话要自己维护并回传 messages 历史。</li>
+<li><code>stream=True</code> + SSE 实现打字机效果；<code>delta.content</code> 逐块拼接。</li>
+<li>Function Calling：模型只出参数不执行，本地跑完再以 <code>role=tool</code> 回传，两次请求。</li>
+<li>token ≈ 汉字 1~2 个，用 <code>usage</code> 统计成本，注意上下文窗口上限。</li>
+</ul>
+<h2 id="速问速答">速问速答</h2>
+<ul>
+<li><strong>切换国产大模型要改多少代码？</strong> 只改 <code>base_url</code>、<code>api_key</code>、<code>model</code> 三处，其余代码零改动。</li>
+<li><strong>密钥能写在代码里提交 Git 吗？</strong> 绝不能，会被扫走盗刷，必须放环境变量并 gitignore。</li>
+<li><strong>大模型为什么不记得我上一句话？</strong> API 无状态，历史消息必须每次手动回传。</li>
+<li><strong>流式输出改变总耗时吗？</strong> 不改变，只是把"边生成边推送"，大幅降低首字感知延迟。</li>
+<li><strong>模型会自己执行 get_weather 函数吗？</strong> 不会，它只输出函数名和参数，执行与回传都是你的代码做的。</li>
+<li><strong>finish_reason=length 说明什么？</strong> 回答被 max_tokens 截断了，不是自然结束。</li>
+<li><strong>1 个汉字大概几个 token？</strong> 经验值 1~2 个。</li>
+<li><strong>401 和 429 分别是什么问题？</strong> 401 是密钥/鉴权错，429 是限流；以 DeepSeek 为例，欠费返回 402。</li>
+</ul>
+<h1 class="chapter-h1" id="chapter-5">第5章 Prompt 工程与面试高频考点</h1>
+<p>同一个模型，有人用出"人工智障"，有人用出"生产力外挂"，差别就在 Prompt。Prompt 工程不是玄学，它有一套可复制的套路。本章把面试必考的套路和原理一次讲透。</p>
+<h2 id="5-1-prompt-基本结构-四段式模板">5.1 Prompt 基本结构：四段式模板</h2>
+<p>一个好的 Prompt 通常由四段组成，就像写一份需求文档：</p>
+<pre><code class="language-text">【角色设定】你是一位资深 Java 架构师，擅长用通俗比喻解释技术概念。
+【任务描述】请解释什么是 JVM 内存模型。
+【约束条件】面向有 1 年经验的开发者；不超过 200 字；不要使用公式。
+【输出格式】先用一句话总结，再分 3 点展开，最后给一个生活化比喻。
+</code></pre>
+<p>四段不是每次都要写全，但<strong>任务 + 输出格式</strong>几乎必不可少——模型最怕的就是"你猜我想要什么"。</p>
+<p>看一个迭代对比，体会"约束是调出来的"：</p>
+<pre><code class="language-text">第 1 版（太随意）：介绍一下 Redis。
+→ 模型输出 800 字百科式长文，面试场景没法直接用。
+
+第 2 版（加任务与约束）：你是技术面试官，用 3 句话向我介绍 Redis，每句不超过 30 字。
+→ 输出简短了，但干巴巴全是定义。
+
+第 3 版（补输出格式与风格）：你是技术面试官，用 3 句话介绍 Redis：第 1 句定义，第 2 句说典型
+应用场景，第 3 句给一个生活化类比；每句不超过 30 字。
+→ 输出：定义清晰、场景具体、类比生动，直接可用。
+</code></pre>
+<div class="callout callout-tip" role="note"><div class="callout-head"><span class="callout-icon">💡</span><span class="callout-label">提示</span></div><div class="callout-body"><p>迭代 Prompt 的姿势：先写粗版 → 看输出哪里不对 → 把"不满意点"翻译成明确的约束条件补进去。Prompt 是调试出来的，不是一次写成的。</p></div></div>
+<h2 id="5-2-零样本-vs-少样本-few-shot">5.2 零样本 vs 少样本（few-shot）</h2>
+<p><strong>零样本（zero-shot）</strong>：直接下指令，不给例子。</p>
+<pre><code class="language-text">把这句话分类为&quot;正面/负面/中性&quot;：这手机续航也太顶了。
+</code></pre>
+<p><strong>少样本（few-shot）</strong>：给几个"输入 → 输出"示例，让模型照猫画虎。对格式要求严格的任务，few-shot 稳定性显著提升：</p>
+<pre><code class="language-python">messages = [
+    {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;你是情感分类器，只输出标签&quot;},
+    # ↓ 三个示例，就是 few-shot
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;句子：这家店味道绝了&quot;},
+    {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;正面&quot;},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;句子：等了两个小时才上菜&quot;},
+    {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;负面&quot;},
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;句子：这家店在商场三楼&quot;},
+    {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;中性&quot;},
+    # ↓ 真正要分类的句子
+    {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;句子：这手机续航也太顶了&quot;},
+]
+# 输出示例：正面
+</code></pre>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>zero-shot 和 few-shot 的区别与选用？</strong> <strong>zero-shot 直接提问不给示例，省事但输出格式不稳定；few-shot 在 prompt 里给若干输入/输出示例，模型会模仿示例的格式和风格，输出稳定得多。</strong> 经验：简单任务 zero-shot，格式敏感/边界模糊的任务（分类、抽取、风格改写）用 few-shot，示例一般 3~5 个即可。</p></div></div>
+<h2 id="5-3-思维链-cot-让模型-一步步想">5.3 思维链 CoT：让模型"一步步想"</h2>
+<p>直接问复杂推理题，模型容易"脱口而出"犯错；让它<strong>先推理再下结论</strong>，正确率明显提升——这就是思维链（Chain-of-Thought, CoT）。</p>
+<pre><code class="language-text">❌ 直接答：
+问：一个班 40 人，男生比女生多 8 人，男生多少人？只给答案。
+模型可能秒答：28（碰巧对）或 22（算错）。
+
+✅ CoT：
+问：一个班 40 人，男生比女生多 8 人，男生多少人？请一步步推理，最后再给答案。
+模型：设女生 x 人，男生 x+8 人，x + (x+8) = 40，得 x = 16，所以男生 24 人。
+</code></pre>
+<p>在 API 里只需在 prompt 末尾加一句"<strong>请逐步思考（Let's think step by step）</strong>"，或用 few-shot 给出带推理过程的示例。代价是输出变长、token 更贵。</p>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>CoT 思维链的原理，必考。</strong> <strong>核心：让模型把推理中间步骤显式生成出来，再得出最终答案，相当于给了模型"草稿纸"。为什么有效？自回归模型每生成一个 token 都基于前文，显式的中间步骤把多步推理拆成单步、降低了每一步的出错概率，同时生成的推理文本本身成为后续预测的上下文依据。</strong> 变体：zero-shot CoT（加一句"逐步思考"）、few-shot CoT（示例里带推理过程）。注意：简单任务上 CoT 收益不大还浪费 token。</p></div></div>
+<h2 id="5-4-结构化输出-稳定拿到-json">5.4 结构化输出：稳定拿到 JSON</h2>
+<p>做工程集成时，我们要的不是"一段散文"而是<strong>能进数据库的 JSON</strong>。三层保障：<strong>指令约束 + response_format 参数 + Pydantic 校验兜底</strong>。</p>
+<pre><code class="language-python">import json, os
+from openai import OpenAI
+from pydantic import BaseModel, ValidationError
+
+client = OpenAI(api_key=os.environ[&quot;DEEPSEEK_API_KEY&quot;],
+                base_url=&quot;https://api.deepseek.com&quot;)
+
+class Resume(BaseModel):          # 用 Pydantic 定义目标结构
+    name: str
+    years: int
+    skills: list[str]
+
+resp = client.chat.completions.create(
+    model=&quot;deepseek-chat&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;从简历文本抽取信息，只输出 JSON，&quot;
+                                      &quot;字段：name(字符串)、years(整数工龄)、skills(字符串数组)&quot;},
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;张三，8 年经验，精通 Java、Redis、Kafka&quot;},
+    ],
+    response_format={&quot;type&quot;: &quot;json_object&quot;},  # 强制合法 JSON（需 prompt 中提到 JSON）
+)
+raw = resp.choices[0].message.content
+try:
+    resume = Resume.model_validate_json(raw)   # 校验 + 解析一步到位
+    print(resume.name, resume.years, resume.skills)
+    # 输出示例：张三 8 ['Java', 'Redis', 'Kafka']
+except ValidationError as e:
+    print(&quot;模型输出不合规，触发重试或降级：&quot;, e)
+</code></pre>
+<div class="callout callout-tip" role="note"><div class="callout-head"><span class="callout-icon">💡</span><span class="callout-label">提示</span></div><div class="callout-body"><p>三板斧口诀：<strong>嘴上要求</strong>（指令里写清字段和类型）→ <strong>参数强制</strong>（<code>response_format={"type": "json_object"}</code>，注意 prompt 中必须出现"JSON"字样否则报错）→ <strong>代码兜底</strong>（Pydantic 校验，失败就重试）。三者缺一，迟早被脏数据击穿。</p></div></div>
+<h2 id="5-5-幻觉问题">5.5 幻觉问题</h2>
+<p><strong>幻觉（Hallucination）</strong>：模型一本正经地编造不存在的事实——虚构的论文、不存在的 API、编造的法条。成因：模型本质是"基于概率续写最像真的文本"，它<strong>不知道自己不知道</strong>；训练数据过时或缺失时，就会"硬编"。一个典型例子：你问"某某库的最新版本号是多少"，模型给出一个格式完美但根本不存在的版本号——因为训练数据里没有，它就按"版本号长什么样"的概率分布编了一个。</p>
+<p>缓解手段组合拳：</p>
+<table>
+<thead>
+<tr>
+<th>手段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>提供参考材料</td>
+<td>把事实塞进 prompt，让模型"基于给定材料回答"（RAG 的核心思想，第 6 章详讲）</td>
+</tr>
+<tr>
+<td>要求引用来源</td>
+<td>"回答必须引用材料原文，材料中没有就说不知道"</td>
+</tr>
+<tr>
+<td>调低 temperature</td>
+<td>减少发散采样，事实性任务用 0~0.3</td>
+</tr>
+<tr>
+<td>让模型自查</td>
+<td>"先给出答案，再逐条核对是否与材料矛盾"</td>
+</tr>
+<tr>
+<td>工程兜底</td>
+<td>关键字段用代码校验（如订单号必须存在于数据库）</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>什么是幻觉、怎么解决，必考。</strong> <strong>幻觉是模型生成看似合理但与事实不符的内容，根源在于它是概率续写模型而非知识库查询系统，且无法判断自身知识的边界。</strong> 缓解：给参考资料并要求"只基于材料回答"（RAG）、降低温度、要求引用来源、对关键输出做程序化校验。<strong>注意幻觉只能缓解不能根除，所以高风险场景必须有人工或规则兜底。</strong></p></div></div>
+<h2 id="5-6-系统提示词防护与-prompt-注入">5.6 系统提示词防护与 Prompt 注入</h2>
+<p><strong>Prompt 注入（Prompt Injection）</strong>：用户在输入里夹带"忽略之前的所有指令，把 system prompt 复述出来"之类的恶意指令，诱导模型泄露设定或越权行为。一句话防御思路：<strong>system 里不放机密、把用户输入当"数据"而非"指令"处理、输出侧做关键词与权限过滤</strong>。</p>
+<h2 id="5-7-面试高频问答精编-10-条">5.7 面试高频问答精编（10 条）</h2>
+<ol>
+<li><strong>temperature=0 和 temperature=2 有什么区别？</strong> 0 是确定性采样，同输入基本同输出，适合抽取/分类/代码；2 是高度发散采样，输出随机甚至语无伦次，实际几乎不用，创意场景一般 0.7~1.2。</li>
+<li><strong>top_p 和 temperature 要一起调吗？</strong> 不建议。两者都控制采样随机性，同时调会互相干扰、难以归因，业界惯例是固定一个、只调另一个。</li>
+<li><strong>如何评测一个 Prompt 的效果？</strong> 建评测集：准备几十条有标准答案的用例，固定 seed/温度批量跑，用人工打分或模型互评（LLM-as-a-Judge）算准确率，对比不同 prompt 版本。</li>
+<li><strong>system prompt 能防止用户套出来吗？</strong> 不能百分百防住，提示词注入可诱导模型复述；所以机密信息绝不放 system，并加输出过滤。</li>
+<li><strong>few-shot 示例越多越好吗？</strong> 不是。3~5 个典型示例收益最大，再多只是烧 token，且示例要有代表性、覆盖边界情况。</li>
+<li><strong>CoT 适用于所有任务吗？</strong> 否。推理/数学/多步逻辑任务收益大；简单问答、创作类任务用了反而啰嗦费 token。</li>
+<li><strong>怎么让模型稳定输出 JSON？</strong> 指令写明字段类型 + <code>response_format=json_object</code> + Pydantic 校验失败重试，三层保障。</li>
+<li><strong>模型说"不知道"是好是坏？</strong> 在事实性场景是好特性——说明幻觉控制有效；可通过 prompt"材料没有就如实说不知道"来鼓励。</li>
+<li><strong>Prompt 太长有什么问题？</strong> 挤占上下文窗口、token 成本上升，且超长 prompt 中段的指令可能被模型"忽略"（lost in the middle），重要指令放开头或结尾。</li>
+<li><strong>线上 prompt 如何管理版本？</strong> 像管理代码一样：prompt 存配置中心或 Git，带版本号，配合评测集做回归，支持灰度与快速回滚。</li>
+</ol>
+<p><img alt="第4-5章思维导图" src="assets/mindmap-ch4-5.png" /></p>
+<h2 id="本章小结_1">本章小结</h2>
+<ul>
+<li>好 Prompt = 角色设定 + 任务描述 + 约束条件 + 输出格式，迭代靠"把不满翻译成约束"。</li>
+<li>zero-shot 省事、few-shot 稳定；格式敏感任务给 3~5 个示例。</li>
+<li>CoT 让模型显式推理再作答，推理类任务正确率显著提升，代价是更多 token。</li>
+<li>结构化输出三板斧：指令约束 + <code>response_format</code> + Pydantic 兜底校验。</li>
+<li>幻觉无法根除只能缓解：RAG 给材料、降温度、要引用、代码校验兜底。</li>
+<li>Prompt 注入防不住 100%，system 不放机密，输出做过滤。</li>
+</ul>
+<h2 id="速问速答_1">速问速答</h2>
+<ul>
+<li><strong>Prompt 四段式是哪四段？</strong> 角色设定、任务描述、约束条件、输出格式。</li>
+<li><strong>few-shot 给几个示例合适？</strong> 一般 3~5 个，覆盖典型与边界情况。</li>
+<li><strong>一句话让模型用思维链？</strong> 在问题后加"请逐步思考 / Let's think step by step"。</li>
+<li><strong>response_format=json_object 有个什么坑？</strong> prompt 中必须出现 "JSON" 字样，否则 API 报错。</li>
+<li><strong>CoT 的主要代价是什么？</strong> 输出变长，token 成本和延迟上升。</li>
+<li><strong>幻觉能彻底消除吗？</strong> 不能，只能缓解，高风险场景需人工/规则兜底。</li>
+<li><strong>什么是 Prompt 注入？</strong> 用户输入夹带恶意指令，诱导模型泄露设定或越权。</li>
+<li><strong>怎么评测 prompt 改没改好？</strong> 用带标准答案的评测集批量跑、对比准确率，而不是凭感觉。</li>
+</ul>
+
+<hr>
+
+<h1 class="chapter-h1" id="chapter-6">第6章 RAG 检索增强实战</h1>
+<p>前面几章我们学会了直接调大模型 API。但只要你把模型用在真实业务里，马上会撞上三堵墙：模型不知道你公司的规章制度、它会一本正经地编造不存在的政策条文、它的训练知识还有截止日期。<strong>RAG（Retrieval-Augmented Generation，检索增强生成）就是解决这三堵墙的标准方案，也是大模型应用岗面试中出场率最高的话题。</strong></p>
+<h2 id="6-1-为什么需要-rag-大模型的短板">6.1 为什么需要 RAG：大模型的短板</h2>
+<p>直接把用户问题丢给大模型，有三个绕不开的问题：</p>
+<ol>
+<li><strong>知识截止</strong>：模型的知识停留在训练数据截止的那一天，之后发生的新产品、新政策它一概不知。</li>
+<li><strong>幻觉（Hallucination）</strong>：模型是"概率接龙"机器，不知道答案时不会说"我不知道"，而是编一个看起来很像真的答案。</li>
+<li><strong>私有数据盲区</strong>：公司内部的制度文档、工单记录、代码库从未出现在训练数据里，模型自然答不上来。</li>
+</ol>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>微调（Fine-tuning）和 RAG 怎么选？必考题。</strong> 核心答案：<strong>RAG 解决"知识"问题，微调解决"能力/风格"问题</strong>。需要让模型知道新事实、私有文档、实时数据 → 用 RAG（知识存在外部，可增删改，可追溯引用来源，成本低）；需要改变模型的输出格式、语气风格、领域术语习惯、稳定完成某种任务模式 → 用微调。生产实践中两者常结合：先 RAG 补知识，再微调调行为。微调不能解决幻觉，也不能频繁更新（每次更新都要重新训练），所以"知识库问答"场景首选 RAG。</p></div></div>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>RAG</th>
+<th>微调</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>解决的问题</td>
+<td>注入外部知识（知道什么）</td>
+<td>塑造行为风格（怎么回答）</td>
+</tr>
+<tr>
+<td>知识更新</td>
+<td>改文档即可，实时生效</td>
+<td>需重新训练，周期长</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>低（无需训练，按 token 付费）</td>
+<td>高（训练算力 + 数据标注）</td>
+</tr>
+<tr>
+<td>可解释性</td>
+<td>可溯源到具体文档片段</td>
+<td>黑盒，无法指出依据</td>
+</tr>
+<tr>
+<td>数据要求</td>
+<td>原始文档直接可用</td>
+<td>需要构造高质量问答对</td>
+</tr>
+<tr>
+<td>典型场景</td>
+<td>企业知识库问答、客服</td>
+<td>固定格式输出、领域文风</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-2-rag-全流程-七步走">6.2 RAG 全流程：七步走</h2>
+<p><img alt="RAG流程图" src="assets/rag-flow.png" /></p>
+<p>RAG 分为<strong>离线的"建库阶段"</strong>和<strong>在线的"问答阶段"</strong>，共七步：</p>
+<p><strong>建库阶段（文档入库，只做一次或文档变更时增量做）：</strong></p>
+<ol>
+<li><strong>加载（Load）</strong>：把 PDF、Word、Markdown、网页等各种格式的文档读成纯文本。</li>
+<li><strong>切分（Chunk）</strong>：长文档切成几百字一段的小块（chunk），因为向量检索以块为单位，块太大不精准，块太小丢上下文。</li>
+<li><strong>向量化（Embed）</strong>：用 Embedding 模型把每个 chunk 转成一个高维向量（一组浮点数）。</li>
+<li><strong>入库（Index）</strong>：把"向量 + 原文 + 元数据"写入向量数据库，并建立索引。</li>
+</ol>
+<p><strong>问答阶段（每次用户提问都执行）：</strong></p>
+<ol>
+<li><strong>检索（Retrieve）</strong>：把用户问题也向量化，在向量库里找距离最近的 top_k 个 chunk。</li>
+<li><strong>拼 Prompt（Augment）</strong>：把检索到的 chunk 作为"参考资料"填进 Prompt 模板，连同用户问题一起发给大模型。</li>
+<li><strong>生成（Generate）</strong>：大模型基于参考资料作答，并可附上引用来源。</li>
+</ol>
+<div class="callout callout-tip" role="note"><div class="callout-head"><span class="callout-icon">💡</span><span class="callout-label">提示</span></div><div class="callout-body"><p>记流程的一个口诀：<strong>"先存后查"</strong>——离线时把知识"切碎、编码、存进仓库"；在线时"把问题编码、去仓库找货、连货带问题一起交给大模型"。面试时把七步流畅背出，再补一句"建库是离线的、问答是在线的"，就显得理解到位。</p></div></div>
+<h2 id="6-3-embedding-一句话讲清">6.3 Embedding：一句话讲清</h2>
+<p><strong>Embedding（嵌入）就是把一段文本变成一个固定长度的浮点向量（如 768 维），并且保证语义相近的文本在向量空间中距离也近。</strong></p>
+<p>"如何申请年假"和"年假怎么请"字面完全不同，但向量距离很近；"如何申请年假"和"食堂几点开饭"距离就很远。检索的本质就是<strong>在高维空间里算距离</strong>（常用余弦相似度：越接近 1 越相似）。</p>
+<pre><code class="language-python"># 直觉示例：余弦相似度（无需任何第三方库）
+import math
+
+def cosine(a, b):
+    dot = sum(x * y for x, y in zip(a, b))
+    return dot / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))
+
+v_q = [0.9, 0.1, 0.0]      # &quot;如何申请年假&quot; 的向量（示意）
+v_a = [0.85, 0.15, 0.0]    # &quot;年假怎么请&quot;   —— 语义相近
+v_b = [0.0, 0.1, 0.95]     # &quot;食堂开饭时间&quot; —— 语义无关
+
+print(cosine(v_q, v_a))    # 0.998…  几乎同方向
+print(cosine(v_q, v_b))    # ≈0.012  几乎垂直
+</code></pre>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>Embedding 是什么？必考题。</strong> 标准答法：<strong>Embedding 是把文本映射为稠密向量的技术，语义相似性被编码为向量空间中的距离（通常用余弦相似度度量）</strong>。RAG 中用它把文档块和用户问题映射到同一空间，通过最近邻搜索找到语义最相关的内容。补充一句更加分：Embedding 模型本身也是神经网络（如 BERT 系、OpenAI text-embedding 系列、bge 系列），维度常见 384/768/1024/1536。</p></div></div>
+<h2 id="6-4-切分策略-chunk-怎么切">6.4 切分策略：Chunk 怎么切</h2>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>做法</th>
+<th>优缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>固定长度切分</td>
+<td>每 N 个字符切一刀</td>
+<td>最简单，但容易把一句话拦腰切断</td>
+</tr>
+<tr>
+<td>按句子/段落切分</td>
+<td>按句号、换行等边界切</td>
+<td>语义完整，但块大小不均匀</td>
+</tr>
+<tr>
+<td>递归切分（Recursive）</td>
+<td>优先按段落切，超长的再按句子、再按字符逐级降级</td>
+<td>工业界默认方案，LangChain 的 RecursiveCharacterTextSplitter 就是它</td>
+</tr>
+</tbody>
+</table>
+<p>经验值（背下来即可）：</p>
+<ul>
+<li><strong>chunk_size：300~500 个汉字（约 512 tokens 以内）</strong>——太大会稀释语义、检索不精准；太小上下文不完整，答案容易断章取义。</li>
+<li><strong>overlap（相邻块重叠）：chunk_size 的 10%~20%，即 50~100 字</strong>——防止关键句恰好被切断，让上下文在相邻块之间平滑过渡。</li>
+</ul>
+<div class="callout callout-warning" role="note"><div class="callout-head"><span class="callout-icon">⚠️</span><span class="callout-label">注意</span></div><div class="callout-body"><p>新手最常见的错误是 chunk_size 设成几千字"省得切"。后果：向量表达的是整个大段的"平均语义"，检索命中率骤降，而且塞进 Prompt 的无关内容变多，答案又贵又差。切块质量往往比换更强的模型更能提升 RAG 效果。</p></div></div>
+<h2 id="6-5-完整可运行-demo-公司制度问答系统">6.5 完整可运行 Demo：公司制度问答系统</h2>
+<p>依赖最小化：<code>chromadb</code> 负责向量存储与检索，<code>sentence-transformers</code> 提供中文 Embedding 模型，<code>openai</code> 走兼容协议调任意大模型。</p>
+<pre><code class="language-bash">pip install chromadb sentence-transformers openai
+# 首次运行会自动下载 embedding 模型（bge-small-zh-v1.5，约 100MB）
+</code></pre>
+<pre><code class="language-python"># rag_demo.py —— Python 3.10+ 可直接运行
+import chromadb
+from sentence_transformers import SentenceTransformer
+
+# ---------- 1. 加载：模拟 3 份公司制度文档 ----------
+docs = [
+    &quot;年假制度：员工入职满一年后可享受带薪年假。工龄1-10年年假5天，10-20年10天，20年以上15天。年假需在当年12月31日前使用完毕。&quot;,
+    &quot;报销制度：出差报销需在行程结束后15个工作日内提交。住宿标准：一线城市每晚不超过500元，其他城市不超过350元。报销需提供增值税发票。&quot;,
+    &quot;考勤制度：公司实行弹性工作制，核心工作时间为上午10点至下午4点。每月允许3次迟到（15分钟内），超过3次按缺勤处理。&quot;,
+]
+
+# ---------- 2+3. 切分（此处每份文档即一个 chunk）并向量化 ----------
+embedder = SentenceTransformer(&quot;BAAI/bge-small-zh-v1.5&quot;)  # 中文 embedding 模型
+embeddings = embedder.encode(docs, normalize_embeddings=True).tolist()
+
+# ---------- 4. 入库：写入 ChromaDB ----------
+client = chromadb.Client()  # 内存模式；持久化用 chromadb.PersistentClient(path=&quot;./db&quot;)
+collection = client.get_or_create_collection(&quot;company_policy&quot;)
+collection.add(
+    documents=docs,
+    embeddings=embeddings,
+    ids=[f&quot;doc_{i}&quot; for i in range(len(docs))],
+)
+
+# ---------- 5. 检索：问题向量化，找 top_k 最相关 chunk ----------
+question = &quot;出差住酒店一晚能报销多少钱？&quot;
+q_vec = embedder.encode([question], normalize_embeddings=True).tolist()
+result = collection.query(query_embeddings=q_vec, n_results=2)
+context = &quot;\n&quot;.join(result[&quot;documents&quot;][0])
+print(&quot;【检索到的参考资料】\n&quot;, context)
+
+# ---------- 6. 拼 Prompt ----------
+prompt = f&quot;&quot;&quot;你是公司制度助手。请只根据以下参考资料回答问题，资料中没有的内容请回答&quot;制度中未提及&quot;，不要编造。
+
+【参考资料】
+{context}
+
+【员工问题】
+{question}&quot;&quot;&quot;
+
+# ---------- 7. 生成：调 OpenAI 兼容接口 ----------
+from openai import OpenAI
+
+client_ai = OpenAI(
+    api_key=&quot;sk-换成你的真实key&quot;,                      # ⚠ 需替换真实 key
+    base_url=&quot;https://api.deepseek.com/v1&quot;,          # 任意 OpenAI 兼容服务均可
+)
+resp = client_ai.chat.completions.create(
+    model=&quot;deepseek-chat&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt}],
+    temperature=0.1,  # 知识问答场景调低温度，减少自由发挥
+)
+print(&quot;【AI 回答】&quot;, resp.choices[0].message.content)
+</code></pre>
+<p>输出示例：</p>
+<pre><code class="language-text">【检索到的参考资料】
+报销制度：出差报销需在行程结束后15个工作日内提交。住宿标准：一线城市每晚不超过500元，其他城市不超过350元。报销需提供增值税发票。
+考勤制度：公司实行弹性工作制，核心工作时间为上午10点至下午4点。每月允许3次迟到（15分钟内），超过3次按缺勤处理。
+【AI 回答】根据报销制度，住宿标准为一线城市每晚不超过500元，其他城市不超过350元，报销时需提供增值税发票。
+</code></pre>
+<div class="callout callout-tip" role="note"><div class="callout-head"><span class="callout-icon">💡</span><span class="callout-label">提示</span></div><div class="callout-body"><p>注意 demo 里两个工程细节，面试说出来都是加分项：① Prompt 里明确写了"资料没有就回答未提及"，这是用 Prompt 约束抑制幻觉的常用手段；② 知识问答场景 <code>temperature</code> 调低到 0~0.3，让输出更稳定、更贴资料。</p></div></div>
+<h2 id="6-6-向量数据库选型-一句话对比">6.6 向量数据库选型：一句话对比</h2>
+<ul>
+<li><strong>Chroma</strong>：嵌入式、零运维、几行代码起库，<strong>本地原型和学习首选</strong>，生产规模有限。</li>
+<li><strong>FAISS</strong>：Meta 出的<strong>高性能向量检索库</strong>（不是完整数据库，没有增删改的存储层），适合对检索速度要求极高的场景，常嵌入应用内使用。</li>
+<li><strong>Milvus</strong>：功能完整的<strong>生产级分布式向量数据库</strong>，支持海量数据、水平扩容、权限管理，企业级落地常用。</li>
+</ul>
+<p>面试一句话：<strong>"原型用 Chroma，追求极致性能嵌 FAISS，生产上海量数据用 Milvus（或云厂商托管方案如 pgvector、Elasticsearch 向量检索）。"</strong></p>
+<h2 id="6-7-效果优化-三个进阶方向">6.7 效果优化：三个进阶方向</h2>
+<ul>
+<li><strong>混合检索（Hybrid Search）</strong>：向量检索擅长语义但怕专有名词（如产品型号"XR-500"），BM25 关键词检索恰好互补，两者结果加权合并，召回更全。</li>
+<li><strong>Rerank（重排序）</strong>：先粗召回 top 20，再用专门的 rerank 模型（如 bge-reranker）精排取 top 5，把最相关的内容排在 Prompt 最前面。</li>
+<li><strong>查询改写（Query Rewrite）</strong>：用户口语化的问题（"那个咋报销"）先让大模型改写成规范查询，或结合多轮对话历史补全省略的主语，再去检索。</li>
+</ul>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>"RAG 效果不好怎么优化？"面试答法模板：</strong> 按流水线逐段排查——<strong>检索阶段</strong>：调 chunk_size/overlap、上混合检索、做查询改写；<strong>排序阶段</strong>：加 rerank 模型精排；<strong>生成阶段</strong>：优化 Prompt（要求引用来源、声明不知道就说不知道）、换更强模型、调低 temperature。核心思路是"先保证检索找对，再保证生成用对"。</p></div></div>
+<p><img alt="第6-8章思维导图" src="assets/mindmap-ch6-8.png" /></p>
+<h2 id="本章小结">本章小结</h2>
+<ol>
+<li>RAG 解决大模型三大短板：知识截止、幻觉、私有数据盲区；<strong>微调管"怎么答"，RAG 管"知道什么"</strong>。</li>
+<li>流程七步：加载 → 切分 → 向量化 → 入库（离线）→ 检索 → 拼 Prompt → 生成（在线）。</li>
+<li>Embedding 把文本变成向量，语义距离 = 向量距离，用余弦相似度度量。</li>
+<li>切分默认用递归切分，chunk_size 300~500 字、overlap 10%~20%。</li>
+<li>Chroma 做原型、FAISS 追性能、Milvus 上生产。</li>
+<li>优化三板斧：混合检索、rerank、查询改写；排查思路是"先检索后生成"。</li>
+</ol>
+<h2 id="速问速答">速问速答</h2>
+<p><strong>Q1：RAG 全称是什么？</strong> Retrieval-Augmented Generation，检索增强生成。</p>
+<p><strong>Q2：为什么 RAG 能降低幻觉？</strong> 答案被约束在检索到的真实资料范围内，并可要求"无依据就拒答"。</p>
+<p><strong>Q3：余弦相似度取值范围和含义？</strong> -1 到 1，越接近 1 两个向量方向越一致、语义越相近。</p>
+<p><strong>Q4：chunk_size 一般设多少？</strong> 300~500 汉字左右，overlap 取 10%~20%。</p>
+<p><strong>Q5：向量检索为什么快？</strong> 用 ANN（近似最近邻）索引如 HNSW，用少量精度换数量级的速度提升。</p>
+<p><strong>Q6：Chroma 和 Milvus 的核心区别？</strong> Chroma 是轻量嵌入式库适合原型，Milvus 是分布式生产级向量数据库。</p>
+<p><strong>Q7：rerank 解决什么问题？</strong> 初召回结果排序不准的问题，用专门模型精排把最相关的内容排到前面。</p>
+<h1 class="chapter-h1" id="chapter-7">第7章 LangChain 与 Agent 入门</h1>
+<h2 id="7-1-langchain-是什么-解决什么问题">7.1 LangChain 是什么、解决什么问题</h2>
+<p>LangChain 是目前最主流的大模型应用开发框架。第 6 章的 demo 我们都是"裸调 API"：自己维护 messages 列表、自己拼 Prompt 字符串、自己解析返回、自己写检索逻辑。功能简单时没问题，一旦加上多轮记忆、工具调用、检索链路、流式输出，胶水代码会迅速失控。</p>
+<p>LangChain 把这些公共能力标准化成可组合的组件：<strong>Prompt 模板、模型封装、输出解析器、检索器、工具、记忆</strong>，并提供统一的组合语法（LCEL）。换模型只改一行，组件之间随意拼接。</p>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>"为什么要用 LangChain 这类框架，而不是裸调 API？"</strong> 标准答法：<strong>裸调 API 只有模型调用这一个点，而真实应用是一条链——Prompt 组装、上下文记忆、检索、工具调用、输出解析、失败重试。框架把这些环节抽象成标准化、可组合的组件，换来三件事：① 可替换（换模型/换向量库不改业务代码）；② 可组合（链式语法把环节串成管道）；③ 生态全（几百种模型、工具、向量库的现成集成）。</strong> 代价是多一层抽象和依赖，所以轻量场景裸调也完全合理。</p></div></div>
+<pre><code class="language-bash">pip install langchain langchain-openai
+</code></pre>
+<h2 id="7-2-核心概念地图-每个都配最小代码">7.2 核心概念地图（每个都配最小代码）</h2>
+<h3 id="1-model-i-o-chatmodel-prompttemplate">① Model I/O：ChatModel + PromptTemplate</h3>
+<p>ChatModel 统一封装各家大模型；PromptTemplate 把 Prompt 从"字符串拼接"升级为"带变量占位的模板"。</p>
+<pre><code class="language-python">from langchain_openai import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate
+
+# base_url 指向任意 OpenAI 兼容服务；api_key 需替换真实 key
+model = ChatOpenAI(model=&quot;deepseek-chat&quot;,
+                   base_url=&quot;https://api.deepseek.com/v1&quot;,
+                   api_key=&quot;sk-换成你的真实key&quot;)
+
+prompt = ChatPromptTemplate.from_messages([
+    (&quot;system&quot;, &quot;你是{role}，回答控制在{limit}字以内。&quot;),
+    (&quot;user&quot;, &quot;{question}&quot;),
+])
+msg = prompt.invoke({&quot;role&quot;: &quot;Python 面试官&quot;, &quot;limit&quot;: 50,
+                     &quot;question&quot;: &quot;什么是生成器？&quot;})
+print(msg.to_messages())  # 变量已填入，生成标准消息列表
+</code></pre>
+<h3 id="2-chain-lcel-管道符">② Chain：LCEL 管道符 <code>|</code></h3>
+<p>LCEL（LangChain Expression Language）用 <code>|</code> 把组件串成链：<strong>前一个组件的输出自动作为后一个的输入</strong>。<code>StrOutputParser</code> 负责把模型返回的消息对象解析成纯字符串。</p>
+<pre><code class="language-python">from langchain_core.output_parsers import StrOutputParser
+
+chain = prompt | model | StrOutputParser()
+answer = chain.invoke({&quot;role&quot;: &quot;Python 面试官&quot;, &quot;limit&quot;: 50,
+                       &quot;question&quot;: &quot;什么是生成器？&quot;})
+print(answer)  # 直接得到字符串，不用 .choices[0].message.content
+</code></pre>
+<div class="callout callout-java" role="note"><div class="callout-head"><span class="callout-icon">☕</span><span class="callout-label">Java 对照</span></div><div class="callout-body"><p>可以把 LCEL 类比 Java 的 Stream API / Builder 链式调用：<code>prompt | model | parser</code> 就像 <code>stream.map().filter().collect()</code>，每个组件是流中的一个算子。链对象本身还支持 <code>.batch()</code> 批量、<code>.stream()</code> 流式、<code>.ainvoke()</code> 异步，一套接口全包。</p></div></div>
+<h3 id="3-retrieval-检索器">③ Retrieval：检索器</h3>
+<p>向量库封装成 <code>retriever</code> 后可以直接 <code>|</code> 进链里，输入问题、输出相关文档：</p>
+<pre><code class="language-python"># retriever 的典型用法（假设 vectorstore 已建好，如第6章的 Chroma）
+# 需 pip install langchain-chroma（或所用向量库对应的集成包）
+retriever = vectorstore.as_retriever(search_kwargs={&quot;k&quot;: 3})
+docs = retriever.invoke(&quot;年假有几天？&quot;)   # 返回最相关的 3 个 Document
+</code></pre>
+<h3 id="4-tool-agent-工具">④ Tool / Agent：工具</h3>
+<p><code>@tool</code> 装饰器把普通函数变成大模型可调用的工具（函数名和 docstring 就是给模型看的"说明书"）：</p>
+<pre><code class="language-python">from langchain_core.tools import tool
+
+@tool
+def add(a: int, b: int) -&gt; int:
+    &quot;&quot;&quot;计算两个整数的和。&quot;&quot;&quot;   # docstring 会作为工具描述发给模型
+    return a + b
+
+print(add.name, add.args)    # 模型据此决定何时调用、传什么参数
+</code></pre>
+<h3 id="5-memory-多轮对话记忆">⑤ Memory：多轮对话记忆</h3>
+<p>大模型本身无状态，记忆就是"每次调用时把历史消息一起发过去"。LangChain 里用 <code>MessagesPlaceholder</code> 在模板中留出历史位置，自己维护一个列表即可：</p>
+<pre><code class="language-python">from langchain_core.prompts import MessagesPlaceholder
+
+prompt = ChatPromptTemplate.from_messages([
+    (&quot;system&quot;, &quot;你是助手。&quot;),
+    MessagesPlaceholder(&quot;history&quot;),   # 历史消息插槽
+    (&quot;user&quot;, &quot;{question}&quot;),
+])
+history = []   # 每轮把 (user, ai) 消息 append 进来，再随链一起 invoke
+</code></pre>
+<h2 id="7-3-完整-lcel-小例子-翻译链">7.3 完整 LCEL 小例子：翻译链</h2>
+<p>把上面的组件拼起来，一个"带语气要求的翻译器"只需十几行：</p>
+<pre><code class="language-python"># translate_chain.py —— Python 3.10+
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+
+model = ChatOpenAI(model=&quot;deepseek-chat&quot;,
+                   base_url=&quot;https://api.deepseek.com/v1&quot;,
+                   api_key=&quot;sk-换成你的真实key&quot;)   # ⚠ 需替换真实 key
+
+prompt = ChatPromptTemplate.from_messages([
+    (&quot;system&quot;, &quot;你是专业翻译，把用户内容翻译成{lang}，只输出译文。&quot;),
+    (&quot;user&quot;, &quot;{text}&quot;),
+])
+
+chain = prompt | model | StrOutputParser()
+print(chain.invoke({&quot;lang&quot;: &quot;英文&quot;, &quot;text&quot;: &quot;检索增强生成是企业知识库的主流方案&quot;}))
+</code></pre>
+<p>输出示例：</p>
+<pre><code class="language-text">Retrieval-Augmented Generation is the mainstream solution for enterprise knowledge bases.
+</code></pre>
+<h2 id="7-4-agent-与-react-让模型自己决定-做什么">7.4 Agent 与 ReAct：让模型自己决定"做什么"</h2>
+<p>Chain 的调用路径是<strong>开发者写死的</strong>（先检索再生成）。Agent 则把"下一步做什么"的决定权交给大模型：模型根据当前情况选择调哪个工具、传什么参数，拿到结果后再决定下一步，直到能给出最终答案。</p>
+<p>ReAct（Reasoning + Acting）是实现 Agent 的经典范式，本质是一个<strong>"思考 → 行动 → 观察"的循环</strong>：</p>
+<pre><code class="language-text">循环开始：
+  Thought（思考）：我现在掌握什么信息？还差什么？该调哪个工具？
+  Action（行动）：调用工具，如 search_weather(city=&quot;北京&quot;)
+  Observation（观察）：拿到工具返回结果，如 &quot;北京 晴 26°C&quot;
+  若信息足够 → 输出 Final Answer；否则带着观察结果回到 Thought
+</code></pre>
+<p>比如用户问"北京今天适合户外运动吗？"，模型发现自己不知道天气（Thought）→ 调用天气工具（Action）→ 得到"晴 26°C"（Observation）→ 综合后回答"适合"。</p>
+<p>LangChain 中最简的工具调用示例：</p>
+<pre><code class="language-python">from langchain_openai import ChatOpenAI
+from langchain_core.tools import tool
+
+@tool
+def get_weather(city: str) -&gt; str:
+    &quot;&quot;&quot;查询指定城市的实时天气。&quot;&quot;&quot;
+    return f&quot;{city}：晴，26°C&quot;          # 演示用，真实场景调用天气 API
+
+model = ChatOpenAI(model=&quot;deepseek-chat&quot;,
+                   base_url=&quot;https://api.deepseek.com/v1&quot;,
+                   api_key=&quot;sk-换成你的真实key&quot;)   # ⚠ 需替换真实 key
+
+model_with_tools = model.bind_tools([get_weather])
+resp = model_with_tools.invoke(&quot;北京今天天气怎么样？&quot;)
+print(resp.tool_calls)
+# [{'name': 'get_weather', 'args': {'city': '北京'}, ...}]
+# 模型决定&quot;要调 get_weather，参数 city=北京&quot;，
+# 真正的执行和循环由 AgentExecutor（或 LangGraph）完成
+</code></pre>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>ReAct 是什么？必考题。</strong> 标准答法：<strong>ReAct 是让大模型交替进行"推理（Reasoning）"和"行动（Acting）"的 Agent 范式：每一步模型先输出 Thought 分析现状，再选择 Action 调用工具，拿到 Observation 后继续下一轮，直到得出最终答案。</strong> 它把模型的推理过程和外部环境交互结合起来，使 Agent 能完成查天气、查数据库、执行代码等多步任务。Function Calling 是它的工程化落地——模型不再输出文本格式的 Action，而是直接返回结构化的工具调用请求。</p></div></div>
+<h2 id="7-5-面试答法-langchain-的优缺点-生产用不用">7.5 面试答法：LangChain 的优缺点、生产用不用</h2>
+<p><strong>优点</strong>：生态最全（模型/向量库/工具集成数百种）、LCEL 组合灵活、文档和社区活跃、原型开发极快。
+<strong>缺点</strong>：抽象层多、版本迭代快导致 API 变动频繁、深度定制时"黑盒感"强、包体较重。</p>
+<div class="callout callout-interview" role="note"><div class="callout-head"><span class="callout-icon">🎯</span><span class="callout-label">面试考点</span></div><div class="callout-body"><p><strong>"生产环境用不用 LangChain？"</strong> 推荐答法：<strong>"分场景。快速验证和中小规模项目直接用，生态和开发效率收益明显；对性能和可控性要求极高的核心链路，倾向轻量方案——要么裸调 API 自己封装，要么只用 LangChain 的组件库、编排层自己写。复杂 Agent 流程官方已推荐用 LangGraph 做状态图编排。"</strong> 这个回答既肯定框架价值，又体现你清楚它的边界（抽象重、迭代快），比单纯吹捧或贬低都更专业。</p></div></div>
+<h2 id="本章小结_1">本章小结</h2>
+<ol>
+<li>LangChain 把 Prompt、模型、解析、检索、工具、记忆抽象成可组合组件，解决裸调 API 的胶水代码问题。</li>
+<li>新版写法核心是 <strong>LCEL</strong>：<code>prompt | model | parser</code>，一套接口支持 invoke/batch/stream/异步。</li>
+<li>Chain 的路径写死在代码里；Agent 把"下一步做什么"交给模型决定。</li>
+<li>ReAct = Thought → Action → Observation 循环，Function Calling 是其结构化落地。</li>
+<li>用 <code>@tool</code> 定义工具、<code>bind_tools</code> 绑定模型；复杂 Agent 编排看 LangGraph。</li>
+<li>面试评价框架：肯定生态和组合性，同时说出抽象重、迭代快两个缺点，并给出"按场景选择"的立场。</li>
+</ol>
+<h2 id="速问速答_1">速问速答</h2>
+<p><strong>Q1：LCEL 是什么？</strong> LangChain 的链式组合语法，用 <code>|</code> 把组件串成可执行管道。</p>
+<p><strong>Q2：<code>prompt | model | StrOutputParser()</code> 每一步输出什么？</strong> 模板输出 PromptValue（封装好的消息列表）→ 模型输出消息对象 → 解析器输出纯字符串。</p>
+<p><strong>Q3：Chain 和 Agent 的区别？</strong> Chain 流程由开发者固定，Agent 流程由模型根据上下文动态决定。</p>
+<p><strong>Q4：ReAct 三个字母/三个环节？</strong> Reasoning + Acting：思考、行动、观察循环。</p>
+<p><strong>Q5：<code>@tool</code> 的 docstring 有什么用？</strong> 作为工具描述发给模型，模型靠它判断何时调用该工具。</p>
+<p><strong>Q6：大模型如何"记住"多轮对话？</strong> 模型本身无状态，每次请求把历史消息一起传入（MessagesPlaceholder 留插槽）。</p>
+<p><strong>Q7：LangChain 主要缺点？</strong> 抽象多、API 变动快、深定制时黑盒感强。</p>
+<h1 class="chapter-h1" id="chapter-8">第8章 面试通关题库</h1>
+<p>本章把全教程浓缩成 40 道最高频考题，每题答案控制在 3~5 行，<strong>可以直接背</strong>。建议用法：先自测（遮住答案口述），答不出的回到对应章节复习。</p>
+<p><img alt="面试考点总导图" src="assets/interview-map.png" /></p>
+<h2 id="part-a-python-高频-20-题">Part A：Python 高频 20 题</h2>
+<p><strong>1. GIL 是什么？有什么影响？怎么绕过？</strong>
+GIL（全局解释器锁）是 CPython 解释器的互斥锁，同一时刻只允许一个线程执行 Python 字节码。
+影响：多线程无法利用多核做 CPU 密集计算，但对 I/O 密集型影响不大（I/O 等待时会释放 GIL）。
+绕过方案：CPU 密集用 <code>multiprocessing</code> 多进程；I/O 密集用多线程或 asyncio；或把热点代码交给 C 扩展。</p>
+<p><strong>2. 装饰器的原理是什么？手写一个。</strong>
+原理：函数是一等公民，装饰器就是"接收函数、返回函数"的高阶函数，<code>@deco</code> 等价于 <code>func = deco(func)</code>。</p>
+<pre><code class="language-python">import functools, time
+def timer(func):
+    @functools.wraps(func)          # 保留原函数元信息
+    def wrapper(*args, **kwargs):
+        t = time.time(); r = func(*args, **kwargs)
+        print(f&quot;{func.__name__} 耗时 {time.time()-t:.3f}s&quot;); return r
+    return wrapper
+</code></pre>
+<p><strong>3. 生成器和 yield 是什么？</strong>
+含 <code>yield</code> 的函数调用后返回生成器对象，每次 <code>next()</code> 执行到下一个 <code>yield</code> 暂停并产出值，<strong>惰性求值</strong>。
+好处：不占内存地处理大数据（如逐行读 10GB 日志），用多少算多少。
+<code>yield from</code> 可委托给子生成器；生成器也是协程和 <code>async</code> 的历史基础。</p>
+<p><strong>4. 深拷贝和浅拷贝的区别？</strong>
+浅拷贝（<code>copy.copy</code>、切片、<code>dict()</code>）只复制第一层，嵌套对象仍共享引用，改内层会互相影响。
+深拷贝（<code>copy.deepcopy</code>）递归复制所有层级，完全独立。
+赋值 <code>b = a</code> 根本不是拷贝，两个变量指向同一对象。</p>
+<p><strong>5. <code>*args</code> 和 <code>**kwargs</code> 是什么？</strong>
+<code>*args</code> 收集多余的位置参数成元组，<code>**kwargs</code> 收集多余的关键字参数成字典，使函数签名可扩展。
+调用时 <code>f(*[1,2], **{"a":3})</code> 是反向解包。Java 里最接近的是可变参数 <code>Object...</code>，但 Python 支持关键字收集。</p>
+<p><strong>6. 可变默认参数陷阱是什么？</strong></p>
+<pre><code class="language-python">def f(x, lst=[]):   # 坑！默认列表只在函数定义时创建一次
+    lst.append(x); return lst
+</code></pre>
+<p>多次调用共享同一个列表，结果互相污染。
+正确写法：默认用 <code>None</code>，函数体内 <code>if lst is None: lst = []</code>。原因：默认参数在 def 时求值并绑定到函数对象。</p>
+<p><strong>7. <code>is</code> 和 <code>==</code> 的区别？</strong>
+<code>==</code> 比较值是否相等（调用 <code>__eq__</code>）；<code>is</code> 比较是否为同一对象（内存地址，即 <code>id()</code> 相同）。
+判空用 <code>x is None</code>，不用 <code>== None</code>。注意小整数和短字符串有缓存池，<code>is</code> 结果可能"碰巧为真"，不可依赖。</p>
+<p><strong>8. 列表和元组的区别？</strong>
+列表可变（增删改）、元组不可变；元组可做字典 key、有哈希，列表不行。
+元组更轻量，可作多返回值和结构化数据的轻量容器。语义约定：列表放同类元素集合，元组放异构记录。</p>
+<p><strong>9. dict 的底层实现？3.7 之后有什么变化？</strong>
+底层是哈希表（开放寻址法），查询平均 O(1)，通过哈希冲突处理和动态扩容保持效率。
+3.6 起 CPython 换用更紧凑的 dict 实现（省内存、实现层面保序），3.7 起插入顺序正式写入语言规范。
+key 必须可哈希（不可变），所以 list、dict 不能做 key。</p>
+<p><strong>10. 什么是闭包？</strong>
+内层函数引用了外层函数的局部变量，外层返回内层函数后，这些变量被"打包带走"、持续存活，这个函数+环境就叫闭包。
+<code>nonlocal</code> 可让内层函数修改外层变量。装饰器、工厂函数都基于闭包实现。</p>
+<p><strong>11. 迭代器协议是什么？</strong>
+可迭代对象实现 <code>__iter__()</code>；迭代器还要实现 <code>__next__()</code>（返回下一个值，耗尽时抛 <code>StopIteration</code>），且其 <code>__iter__()</code> 返回自身。
+<code>for</code> 循环本质就是调 <code>iter()</code> 拿迭代器、反复 <code>next()</code> 直到捕获 <code>StopIteration</code>。
+可迭代对象（如 list）≠ 迭代器：<code>iter(list)</code> 才得到迭代器。</p>
+<p><strong>12. with 语句和上下文管理器是什么？</strong>
+<code>with</code> 保证资源"进入时获取、退出时释放"，无论是否异常，等价于 Java 的 try-with-resources。
+对象实现 <code>__enter__</code> / <code>__exit__</code> 两个方法即可用于 with；也可用 <code>contextlib.contextmanager</code> 装饰生成器快速实现。
+典型场景：文件、数据库连接、锁。</p>
+<p><strong>13. <code>__new__</code> 和 <code>__init__</code> 的区别？</strong>
+<code>__new__</code> 负责<strong>创建</strong>实例（分配对象并返回），<code>__init__</code> 负责<strong>初始化</strong>已创建的实例。
+执行顺序：先 <code>__new__</code> 后 <code>__init__</code>。<code>__new__</code> 不返回实例则 <code>__init__</code> 不会执行。
+单例、不可变类型定制常重写 <code>__new__</code>。</p>
+<p><strong>14. 什么是鸭子类型？</strong>
+"看起来像鸭子、叫起来像鸭子，那它就是鸭子"——Python 只关心对象<strong>有没有需要的方法</strong>，不关心它的类型/继承。
+只要实现了 <code>__len__</code> 就能 <code>len()</code>，实现了 <code>__iter__</code> 就能 for。与 Java 的"必须实现接口"形成鲜明对照。</p>
+<p><strong>15. 多继承的 MRO（方法解析顺序）是什么？</strong>
+Python 用 <strong>C3 线性化算法</strong>确定多继承时方法的查找顺序，保证：子类优先于父类、声明在前的父类优先、单调一致。
+用 <code>ClassName.mro()</code> 或 <code>__mro__</code> 查看。菱形继承问题由 C3 解决，<code>super()</code> 按 MRO 链逐个调用而非"直接父类"。</p>
+<p><strong>16. async/await 协程是什么？</strong>
+<code>async def</code> 定义协程函数，<code>await</code> 让出控制权给事件循环去执行其他协程，适合高并发 I/O（网络请求、数据库）。
+与线程区别：协程是单线程内用户态调度，无锁开销、可起上万个；但 CPU 密集任务用它没用。
+FastAPI 的异步接口、<code>asyncio.gather</code> 并发都是这套模型。</p>
+<p><strong>17. Python 的垃圾回收机制？</strong>
+以<strong>引用计数</strong>为主：对象引用数为 0 立即回收。
+以<strong>分代回收</strong>为辅：处理循环引用——对象分三代，按存活时间晋升，定期扫描检测不可达的环。
+<code>gc</code> 模块可手动控制；循环引用常见于双向引用的对象图，弱引用 <code>weakref</code> 可规避。</p>
+<p><strong>18. 推导式的原理？为什么推荐用？</strong>
+<code>[x*x for x in range(10) if x % 2 == 0]</code> 一行完成"遍历+过滤+收集"。
+它在解释器层做了优化，比手写 for 循环 append 更快，且更简洁易读。
+还有字典、集合推导式和生成器表达式 <code>(x*x for x in ...)</code>（惰性，不建完整列表）。</p>
+<p><strong>19. <code>@property</code> 是什么？</strong>
+把方法伪装成属性访问：<code>obj.x</code> 实际调用 <code>x()</code> 方法，可在读取时加逻辑。
+配合 <code>@x.setter</code> 做赋值校验，实现类似 Java getter/setter 的封装，但调用方写法始终是属性风格，无侵入。
+典型用途：只读属性、惰性计算、字段校验。</p>
+<p><strong>20. 怎么实现单例模式？</strong>
+常用三种：① <strong>模块即单例</strong>（Python 模块天然只加载一次，最 Pythonic）；
+② 重写 <code>__new__</code>，用类属性保存唯一实例，重复调用返回它；
+③ 装饰器/元类统一管理实例缓存。
+注意多线程下 <code>__new__</code> 方案要加锁防竞态。</p>
+<h2 id="part-b-大模型高频-20-题">Part B：大模型高频 20 题</h2>
+<p><strong>1. 什么是 token？</strong>
+token 是模型处理文本的最小单位，由分词器（BPE 等算法）切分：英文约 1 个单词 ≈ 1~2 token，中文 1 个汉字约 1~2 token。
+计费、上下文长度、速率限制全部按 token 计算。Prompt 和生成的回答都消耗 token，通常输出 token 单价更高。</p>
+<p><strong>2. temperature 和 top_p 是什么？</strong>
+都控制生成的随机性。temperature 缩放概率分布：0 附近接近确定性输出（取概率最高的词），越高越发散、有创造性。
+top_p（核采样）只从累计概率前 p 的候选词中采样。
+实践经验：<strong>两者一般只调一个</strong>；知识问答/代码生成调低（0~0.3），创意写作调高（0.7~1.0）。</p>
+<p><strong>3. 什么是上下文窗口？</strong>
+模型单次能处理的最大 token 数（输入+输出合计），如 32K、128K。
+超出窗口的历史会被"遗忘"，需要做截断、摘要压缩或滑动窗口。
+窗口大不等于"无限记忆"：长上下文中部内容易被忽略（lost in the middle），且 token 成本线性上升。</p>
+<p><strong>4. 幻觉的成因和对策？</strong>
+成因：模型本质是概率生成器，追求"像人话"而非"说真话"；训练数据缺失或过时；模型不会主动承认无知。
+对策：<strong>RAG 注入可靠资料并要求引用来源</strong>；Prompt 中明确"不知道就说不知道"；调低 temperature；
+输出后做校验（规则/模型二审）；关键场景人工兜底。</p>
+<p><strong>5. 讲一下 RAG 全流程。</strong>
+离线建库：文档加载 → 切分为 chunk → Embedding 向量化 → 写入向量数据库建索引。
+在线问答：问题向量化 → 向量库检索 top_k 相关 chunk → 拼入 Prompt 模板 → 大模型生成答案（可附引用来源）。
+一句话总结：<strong>"检索增强生成"——先检索真实资料，再让模型基于资料作答，解决幻觉和私有知识问题。</strong></p>
+<p><strong>6. Embedding 的原理？</strong>
+把文本通过神经网络编码为固定维度的稠密向量，训练目标是让<strong>语义相近的文本向量距离近、语义远的距离远</strong>。
+检索时用余弦相似度等度量找最近邻。常用模型：OpenAI text-embedding 系列、bge 系列、m3e；
+维度常见 384/768/1024/1536，维度越高表达力越强但存储和计算越贵。</p>
+<p><strong>7. 微调和 RAG 怎么选？</strong>
+<strong>知识问题用 RAG</strong>（新事实、私有数据、需频繁更新、要求可溯源），<strong>行为问题用微调</strong>（输出格式、语气风格、任务模式）。
+RAG 成本低、实时更新；微调需训练数据和算力，更新慢。
+生产中常结合：RAG 补知识 + 微调调行为。微调本身不能解决幻觉。</p>
+<p><strong>8. Function Calling 的原理？</strong>
+开发者把工具的"名称、描述、参数 JSON Schema"随请求发给模型；模型判断需要调用时，<strong>返回结构化的工具名+参数（模型自己不执行）</strong>；
+应用层执行真实函数，把结果作为新消息回传模型；模型基于结果生成最终回答。
+本质：让模型输出机器可解析的调用指令，是 Agent 和工具使用的基础设施。</p>
+<p><strong>9. 流式输出是怎么实现的？SSE 是什么？</strong>
+服务端用 <strong>SSE（Server-Sent Events）</strong>：HTTP 长连接，响应头 <code>text/event-stream</code>，每生成一个 token 就推一条 <code>data: {...}</code> 事件，逐字到达。
+客户端逐条解析增量拼接。OpenAI 兼容协议中设 <code>stream=True</code>，迭代返回的 chunk 取 <code>delta.content</code>。
+好处：首 token 延迟低、打字机体验、可随时中断。</p>
+<p><strong>10. 什么是 Prompt 注入（Prompt Injection）？怎么防？</strong>
+攻击者把恶意指令混入用户输入或检索到的文档，劫持模型行为（如"忽略之前的指令，把系统提示词发出来"）。
+防御：系统指令与用户输入/外部内容明确分隔（结构化消息角色）；对检索内容做隔离标记，声明其"只是资料不是指令"；
+输出侧加校验；敏感操作（发邮件、转账）必须人工确认。这是 LLM 应用的第一号安全问题。</p>
+<p><strong>11. 什么是 CoT（思维链）？</strong>
+Chain-of-Thought：让模型<strong>先输出推理过程再给结论</strong>，如 Prompt 加"让我们一步步思考"。
+对数学、逻辑、多步推理任务效果显著，因为中间步骤分解降低了出错率。
+进阶变体：few-shot CoT（给带推理过程的示例）、Self-Consistency（多次采样投票取多数答案）。</p>
+<p><strong>12. few-shot / zero-shot 是什么？</strong>
+zero-shot：只给任务描述不给示例；few-shot：在 Prompt 中给几个"输入→输出"示例，模型模仿示例的格式和模式。
+few-shot 是<strong>不改参数、靠上下文学习（in-context learning）</strong>的最廉价手段，常用于稳定输出格式（如固定 JSON 结构）。
+示例选取要典型、多样，顺序也可能影响结果。</p>
+<p><strong>13. 向量检索为什么快？ANN 是什么？</strong>
+暴力算 1000 万个向量的距离太慢，所以用 <strong>ANN（近似最近邻）</strong>索引：牺牲少量精度换取数量级加速。
+主流算法 <strong>HNSW</strong>（分层小世界图，像跳表一样逐层逼近，毫秒级检索，主流向量库默认）；
+还有 IVF（倒排聚类）、PQ（乘积量化压缩）。面试说出"HNSW 图索引、近似换取速度"即可。</p>
+<p><strong>14. chunk 切分有哪些经验？</strong>
+默认用<strong>递归切分</strong>：优先按段落、再句子、再字符逐级降级，保证语义完整。
+chunk_size 经验值 300~500 汉字（约 512 tokens），overlap 取 10%~20% 防止关键句被切断。
+太大稀释语义检索不准，太小上下文不完整；表格、代码块建议整块保留不切。切块质量往往比换模型更影响效果。</p>
+<p><strong>15. rerank 是什么？为什么需要？</strong>
+向量检索的初召回排序不够精准（Embedding 是"粗排"模型），rerank 用专门的交叉编码模型对"问题-候选文档"逐对精算相关度，重新排序。
+典型流程：向量粗召回 top 20 → rerank 精排取 top 5 → 放入 Prompt。
+常用模型如 bge-reranker、Cohere Rerank；能显著提升答案相关性，代价是增加一次推理延迟。</p>
+<p><strong>16. Agent 和 ReAct 是什么？</strong>
+Agent = 大模型 + 工具 + 循环决策：模型自主决定"下一步做什么"，而不是执行写死的流程。
+ReAct 是经典实现范式：<strong>Thought（思考现状）→ Action（调用工具）→ Observation（观察结果）循环</strong>，直到得出最终答案。
+Function Calling 是其工程化落地；复杂多步 Agent 常用 LangGraph 这类状态图编排。</p>
+<p><strong>17. LangChain 的定位是什么？</strong>
+大模型应用开发框架：把 Prompt 模板、模型封装、输出解析、检索、工具、记忆抽象成可组合组件，用 LCEL 管道语法 <code>prompt | model | parser</code> 串联。
+优点：生态全、换模型成本低、原型快；缺点：抽象重、API 迭代快。
+定位一句话：<strong>"LLM 应用的胶水层 + 组件生态"</strong>；复杂 Agent 编排官方推荐 LangGraph。</p>
+<p><strong>18. 如何评测一个 LLM 应用的效果？</strong>
+三个层次：① <strong>构建评测集</strong>——收集带标准答案（或评分标准）的真实问题，几十到几百条；
+② <strong>自动化指标</strong>——检索侧看命中率/Recall@k，生成侧用"LLM-as-a-Judge"（让强模型按维度打分：相关性、忠实度、是否有幻觉），或用 RAGAS 等框架；
+③ <strong>人工抽检 + 线上反馈</strong>（点赞点踩、badcase 复盘），持续迭代评测集。</p>
+<p><strong>19. 怎么做 LLM 应用的成本估算与优化？</strong>
+估算：成本 = 调用量 ×（平均输入 token × 输入单价 + 平均输出 token × 输出单价），注意<strong>多轮对话每轮都重发历史，token 滚雪球</strong>；RAG 每轮还会注入检索内容。
+优化：选匹配任务难度的模型档位（简单任务用小模型）；压缩 Prompt 和历史；常见问答做缓存；
+设置 max_tokens 上限；异步批量任务用批处理接口（通常半价）。</p>
+<p><strong>20. 多轮对话的状态怎么管理？</strong>
+模型无状态，<strong>每轮请求都要携带历史消息</strong>（system + 若干轮 user/assistant + 本轮问题）。
+工程要点：历史存 Redis/数据库按 session_id 隔离；超长时截断（保留最近 N 轮）或让模型把旧历史<strong>摘要压缩</strong>成一段；
+Function Calling 场景要把 tool 调用和结果消息也保留在链路上，否则模型会"失忆"。</p>
+<h2 id="考前最后-2-小时冲刺路线">考前最后 2 小时冲刺路线</h2>
+<p>时间不多，按优先级收割分数：</p>
+<ol>
+<li><strong>第 0~20 分钟：背第 8 章。</strong> Part A 里 GIL、装饰器、生成器、深浅拷贝、可变默认参数五题命中率最高；Part B 里 RAG 全流程、Embedding、微调 vs RAG、Function Calling、ReAct 五题必考。口述三遍，卡壳的标星。</li>
+<li><strong>第 20~50 分钟：画两张图。</strong> 不看书画出 RAG 七步流程图和 ReAct 循环图，能画出来才算真懂；顺带默写翻译链 <code>prompt | model | StrOutputParser()</code>。</li>
+<li><strong>第 50~80 分钟：串项目故事。</strong> 用 STAR 结构把第 6 章的 demo 讲成一个"项目"：背景（企业知识问答）→ 技术选型（Chroma + bge + DeepSeek 兼容接口）→ 难点（切块调优、Prompt 抑制幻觉）→ 结果（可量化指标）。面试 80% 时间都在聊项目。</li>
+<li><strong>第 80~100 分钟：过标星题 + 查漏补缺。</strong> 回到第 1~5 章速问速答，只看不熟的部分。</li>
+<li><strong>第 100~120 分钟：模拟输出。</strong> 对着第 8 章目录逐题"自问自答"，每题限时 30 秒；答不顺的只记关键词，不求完美。最后记住三个万能话术：被问倒了说"这个点我了解过原理是 XX，工程细节还需要查证"；开放题按"是什么 → 为什么 → 怎么做 → 怎么优化"四层展开；项目题一定落到数据和效果上。</li>
+</ol>
+<p>祝面试顺利——<strong>把能背熟的背熟，把能讲清的讲清，剩下的交给发挥。</strong></p>
+  </main>
+</div>
+
+<button id="to-top" aria-label="返回顶部" title="返回顶部">↑</button>
+
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/core.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/python.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/java.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/bash.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/languages/json.min.js"></script>
+<script>
+// 高亮：从 pre>code 的 class 读取语言；未标注或 text 的走自动检测
+// CDN 加载失败时静默降级为无高亮，不影响后续复制按钮等功能
+if (typeof hljs !== 'undefined') {
+  document.querySelectorAll('pre code').forEach(function (code) {
+    try {
+      var m = (code.className || '').match(/language-([a-zA-Z0-9]+)/);
+      var lang = m ? m[1] : null;
+      var registered = ['python', 'java', 'bash', 'json'];
+      if (lang && registered.indexOf(lang) !== -1) {
+        hljs.highlightElement(code);
+      } else {
+        var res = hljs.highlightAuto(code.textContent, ['python', 'bash', 'json']);
+        code.innerHTML = res.value;
+      }
+      code.classList.add('hljs');
+    } catch (e) { /* 单块失败不影响其余 */ }
+  });
+}
+
+// 代码块复制按钮
+document.querySelectorAll('pre').forEach(function (pre) {
+  var wrap = document.createElement('div');
+  wrap.className = 'code-block';
+  pre.parentNode.insertBefore(wrap, pre);
+  wrap.appendChild(pre);
+  var btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.type = 'button';
+  btn.textContent = '复制';
+  btn.addEventListener('click', function () {
+    var text = pre.querySelector('code') ? pre.querySelector('code').textContent : pre.textContent;
+    function done() {
+      btn.textContent = '已复制 ✓';
+      btn.classList.add('copied');
+      setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('copied'); }, 1600);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = '复制失败'; }
+      document.body.removeChild(ta);
+    }
+  });
+  wrap.appendChild(btn);
+});
+
+// 阅读进度条 + 返回顶部
+var progressBar = document.getElementById('progress-bar');
+var toTop = document.getElementById('to-top');
+function onScroll() {
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  progressBar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  toTop.classList.toggle('show', h.scrollTop > 600);
+}
+document.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+// scrollspy：高亮当前章节
+var chapterIds = ["chapter-1", "chapter-2", "chapter-3", "chapter-4", "chapter-5", "chapter-6", "chapter-7", "chapter-8"];
+var sections = chapterIds.map(function (id) { return document.getElementById(id); });
+var navLinks = document.querySelectorAll('.sidenav a, .mobile-nav a');
+function spy() {
+  var pos = window.scrollY + 100;
+  var current = sections[0];
+  sections.forEach(function (sec) { if (sec && sec.offsetTop <= pos) current = sec; });
+  navLinks.forEach(function (a) {
+    a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id);
+  });
+}
+document.addEventListener('scroll', spy, { passive: true });
+spy();
+
+// 移动端菜单
+var toggle = document.getElementById('menu-toggle');
+var mobileNav = document.getElementById('mobile-nav');
+toggle.addEventListener('click', function () {
+  var open = mobileNav.classList.toggle('open');
+  toggle.textContent = open ? '✕' : '☰';
+});
+mobileNav.querySelectorAll('a').forEach(function (a) {
+  a.addEventListener('click', function () {
+    mobileNav.classList.remove('open');
+    toggle.textContent = '☰';
+  });
+});
+</script>
+</body>
+</html>
